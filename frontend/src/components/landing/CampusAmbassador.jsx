@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
-import { BadgeCheck, Loader2, Users, Trophy, Megaphone } from "lucide-react";
+import { BadgeCheck, Loader2, Users, Trophy, Megaphone, MessageCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -74,6 +74,18 @@ export const CampusAmbassador = () => {
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3D66] tracking-tight max-w-2xl">
           Lead your campus to the podium
         </h2>
+        <p className="mt-4 text-sm sm:text-base text-[#4A4E69]">
+          For CA applications, contact{" "}
+          <a
+            data-testid="ca-contact-link"
+            href="https://wa.me/919179583102"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-[#5E9E22] hover:text-[#4E861C] transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" /> Vaishnavi Mishra — +91 91795 83102
+          </a>
+        </p>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           {perks.map((p) => (
             <div
