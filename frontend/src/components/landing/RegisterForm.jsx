@@ -26,7 +26,7 @@ const committees = [
 ];
 
 const inputCls =
-  "bg-white border-[#E5E5E5] text-[#03045E] placeholder:text-[#4A4E69]/50 focus-visible:ring-[#2A9D8F] h-12";
+  "bg-white border-[#E5E5E5] text-[#0B3D66] placeholder:text-[#4A4E69]/50 focus-visible:ring-[#5E9E22] h-12";
 
 export const RegisterForm = () => {
   const formRef = useRef(null);
@@ -93,20 +93,20 @@ export const RegisterForm = () => {
   return (
     <section id="register" data-testid="register-section" className="py-20 md:py-32 bg-[#F4F9F9]">
       <div className="max-w-4xl mx-auto px-6 md:px-12" ref={formRef}>
-        <p className="text-sm tracking-[0.3em] uppercase text-[#2A9D8F] font-semibold mb-4">
+        <p className="text-sm tracking-[0.3em] uppercase text-[#5E9E22] font-semibold mb-4">
           Delegate Registration
         </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#03045E] tracking-tight">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3D66] tracking-tight">
           Reserve your seat at the table
         </h2>
 
         {done ? (
           <div
             data-testid="registration-success"
-            className="mt-12 rounded-lg bg-white border border-[#2A9D8F]/40 p-10 text-center shadow-[0_12px_30px_rgba(42,157,143,0.15)]"
+            className="mt-12 rounded-lg bg-white border border-[#5E9E22]/40 p-10 text-center shadow-[0_12px_30px_rgba(94,158,34,0.15)]"
           >
-            <BadgeCheck className="mx-auto h-14 w-14 text-[#2A9D8F]" />
-            <h3 className="mt-4 font-display text-2xl font-bold text-[#03045E]">
+            <BadgeCheck className="mx-auto h-14 w-14 text-[#5E9E22]" />
+            <h3 className="mt-4 font-display text-2xl font-bold text-[#0B3D66]">
               You&rsquo;re registered, {done.full_name.split(" ")[0]}!
             </h3>
             <p className="mt-3 text-[#4A4E69] text-sm sm:text-base max-w-md mx-auto">
@@ -122,7 +122,7 @@ export const RegisterForm = () => {
               href="https://wa.me/919179583102?text=Hello!%20I%20just%20registered%20for%20Kaanger%20Valley%20MUN%202027."
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#2A9D8F] px-8 py-3 text-white font-semibold transition-all duration-300 hover:bg-[#21867A] hover:scale-105"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#5E9E22] px-8 py-3 text-white font-semibold transition-all duration-300 hover:bg-[#4E861C] hover:scale-105"
             >
               Confirm on WhatsApp
             </a>
@@ -131,11 +131,11 @@ export const RegisterForm = () => {
           <form
             data-testid="registration-form"
             onSubmit={submit}
-            className="mt-12 rounded-lg bg-white border border-[#E5E5E5] p-8 sm:p-10 shadow-[0_4px_20px_rgba(0,119,182,0.08)]"
+            className="mt-12 rounded-lg bg-white border border-[#E5E5E5] p-8 sm:p-10 shadow-[0_4px_20px_rgba(29,155,216,0.08)]"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="full_name" className="text-[#03045E]">Full Name</Label>
+                <Label htmlFor="full_name" className="text-[#0B3D66]">Full Name</Label>
                 <Input
                   id="full_name"
                   data-testid="input-full-name"
@@ -147,7 +147,7 @@ export const RegisterForm = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-[#03045E]">Email Address</Label>
+                <Label htmlFor="email" className="text-[#0B3D66]">Email Address</Label>
                 <Input
                   id="email"
                   type="email"
@@ -160,7 +160,7 @@ export const RegisterForm = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone" className="text-[#03045E]">Phone / WhatsApp Number</Label>
+                <Label htmlFor="phone" className="text-[#0B3D66]">Phone / WhatsApp Number</Label>
                 <Input
                   id="phone"
                   type="tel"
@@ -173,7 +173,7 @@ export const RegisterForm = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="institution" className="text-[#03045E]">Class &amp; School / College</Label>
+                <Label htmlFor="institution" className="text-[#0B3D66]">Class &amp; School / College</Label>
                 <Input
                   id="institution"
                   data-testid="input-institution"
@@ -185,7 +185,7 @@ export const RegisterForm = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-[#03045E]">Committee Preference</Label>
+                <Label className="text-[#0B3D66]">Committee Preference</Label>
                 <Select
                   value={form.committee_preference}
                   onValueChange={(v) => setForm((f) => ({ ...f, committee_preference: v }))}
@@ -203,7 +203,7 @@ export const RegisterForm = () => {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="discount_code" className="text-[#03045E]">
+                <Label htmlFor="discount_code" className="text-[#0B3D66]">
                   Institutional Discount Code <span className="text-[#4A4E69] font-normal">(optional)</span>
                 </Label>
                 <div className="relative">
@@ -217,11 +217,11 @@ export const RegisterForm = () => {
                     className={`${inputCls} pl-10 uppercase`}
                   />
                   {checking && (
-                    <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-[#0077B6]" />
+                    <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-[#1D9BD8]" />
                   )}
                 </div>
                 {discount?.valid && (
-                  <p data-testid="discount-valid-msg" className="text-sm text-[#2A9D8F] font-medium">
+                  <p data-testid="discount-valid-msg" className="text-sm text-[#5E9E22] font-medium">
                     Code applied — &#8377;{discount.discount_amount} off
                   </p>
                 )}
@@ -236,7 +236,7 @@ export const RegisterForm = () => {
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-lg bg-[#F4F9F9] border border-[#E5E5E5] px-6 py-5">
               <div>
                 <p className="text-xs uppercase tracking-widest text-[#4A4E69]">Early bird fee</p>
-                <p data-testid="fee-summary" className="font-display text-3xl font-bold text-[#03045E]">
+                <p data-testid="fee-summary" className="font-display text-3xl font-bold text-[#0B3D66]">
                   &#8377;{feeDue}
                   {discount?.valid && (
                     <span className="ml-3 text-lg text-[#4A4E69]/60 line-through">&#8377;{BASE_FEE}</span>
@@ -247,7 +247,7 @@ export const RegisterForm = () => {
                 type="submit"
                 data-testid="registration-submit-btn"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0077B6] px-10 py-4 text-white font-semibold transition-all duration-300 hover:bg-[#023E8A] hover:scale-105 disabled:opacity-60 disabled:hover:scale-100 focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] focus:ring-offset-2"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1D9BD8] px-10 py-4 text-white font-semibold transition-all duration-300 hover:bg-[#1283BC] hover:scale-105 disabled:opacity-60 disabled:hover:scale-100 focus:outline-none focus:ring-2 focus:ring-[#5E9E22] focus:ring-offset-2"
               >
                 {submitting ? (
                   <>

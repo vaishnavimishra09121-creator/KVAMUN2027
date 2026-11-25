@@ -26,24 +26,24 @@ html {
 @layer base {
     :root {
         --background: 180 33% 97%;
-        --foreground: 239 94% 19%;
+        --foreground: 206 81% 21%;
         --card: 0 0% 100%;
-        --card-foreground: 239 94% 19%;
+        --card-foreground: 206 81% 21%;
         --popover: 0 0% 100%;
-        --popover-foreground: 239 94% 19%;
-        --primary: 199 100% 36%;
+        --popover-foreground: 206 81% 21%;
+        --primary: 198 72% 51%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 174 58% 39%;
+        --secondary: 86 65% 37%;
         --secondary-foreground: 0 0% 100%;
         --muted: 180 20% 94%;
         --muted-foreground: 234 18% 35%;
-        --accent: 191 77% 78%;
-        --accent-foreground: 239 94% 19%;
+        --accent: 198 82% 81%;
+        --accent-foreground: 206 81% 21%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 90%;
         --input: 0 0% 90%;
-        --ring: 174 58% 39%;
+        --ring: 86 65% 37%;
         --radius: 0.5rem;
     }
 }

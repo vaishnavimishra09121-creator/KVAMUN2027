@@ -19,6 +19,7 @@ Build a MUN registration landing page. Dates: 24th–25th April 2026. Committees
 
 ## What's Been Implemented
 - 2026-11-25: Full landing page + registration backend; institutional discount codes with live validation and fee adjustment; Google Maps venue link; WhatsApp float/contact buttons; countdown with open-state fallback; perks (skills + mock sessions) added; verified e2e (form submit with KAANGER100 → fee ₹1099, success screen).
+- 2026-11-25: Dates changed to 24th–25th April 2027 everywhere (hero, countdown, FAQ, footer); KVA logo added to navbar + footer (public asset); colour scheme aligned to logo (sky blue #1D9BD8 / green #5E9E22 family); hero image replaced with user's KVA MUN photo (public asset); "Transport Available" added as 6th benefit in Why Attend and fee inclusions list.
 
 ## Backlog
 - P0: Payment gateway (Razorpay/Stripe) once user provides keys — collect ₹ fee_due online

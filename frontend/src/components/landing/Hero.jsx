@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, MapPin, ArrowRight, MessageCircle } from "lucide-react";
 
-const EVENT_DATE = new Date("2026-04-24T09:00:00+05:30");
+const EVENT_DATE = new Date("2027-04-24T09:00:00+05:30");
 
 function useCountdown(target) {
   const [now, setNow] = useState(Date.now());
@@ -24,7 +24,7 @@ const CountUnit = ({ value, label }) => (
     <span className="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums">
       {String(value).padStart(2, "0")}
     </span>
-    <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#90E0EF]">{label}</span>
+    <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#A9E2F5]">{label}</span>
   </div>
 );
 
@@ -37,14 +37,14 @@ export const Hero = ({ onRegister }) => {
       className="relative min-h-[92vh] flex items-center overflow-hidden"
     >
       <img
-        src="https://images.unsplash.com/photo-1623278589094-6741f418d3bf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxtb2RlbCUyMHVuaXRlZCUyMG5hdGlvbnMlMjBkZWxlZ2F0ZXxlbnwwfHx8fDE3OTU2MTQ0MTN8MA&ixlib=rb-4.1.0&q=85"
-        alt="United Nations headquarters entrance"
+        src="https://customer-assets-0z36b82j.emergentagent.net/job_model-un-3--8bjbx6f6/artifacts/408dd066f7d3dff9_images%20mun.jpeg"
+        alt="KVA MUN delegates at the podium"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#03045E]/90 via-[#03045E]/70 to-[#0077B6]/50" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0B3D66]/90 via-[#0B3D66]/70 to-[#1D9BD8]/50" />
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-28 w-full">
         <div className="max-w-3xl">
-          <p className="text-sm tracking-[0.3em] uppercase text-[#90E0EF] mb-6 font-medium">
+          <p className="text-sm tracking-[0.3em] uppercase text-[#A9E2F5] mb-6 font-medium">
             Raipur &bull; Chhattisgarh
           </p>
           <h1
@@ -52,21 +52,21 @@ export const Hero = ({ onRegister }) => {
             className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.05]"
           >
             Kaanger Valley Model United Nations{" "}
-            <span className="text-[#90E0EF]">2027</span>
+            <span className="text-[#A9E2F5]">2027</span>
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/90">
             <span className="inline-flex items-center gap-2" data-testid="hero-dates">
-              <CalendarDays className="h-5 w-5 text-[#2A9D8F]" />
-              24th&ndash;25th April 2026
+              <CalendarDays className="h-5 w-5 text-[#5E9E22]" />
+              24th&ndash;25th April 2027
             </span>
             <a
-              className="inline-flex items-center gap-2 hover:text-[#90E0EF] transition-colors"
+              className="inline-flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
               data-testid="hero-venue"
               href="https://maps.app.goo.gl/Gi1aoJT4WUDwu8R97"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MapPin className="h-5 w-5 text-[#2A9D8F]" />
+              <MapPin className="h-5 w-5 text-[#5E9E22]" />
               Kaanger Valley Academy, Raipur
             </a>
           </div>
@@ -78,7 +78,7 @@ export const Hero = ({ onRegister }) => {
             <button
               data-testid="hero-register-btn"
               onClick={onRegister}
-              className="inline-flex items-center gap-2 rounded-full bg-[#2A9D8F] px-8 py-4 text-white font-semibold transition-all duration-300 hover:bg-[#21867A] hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] focus:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-full bg-[#5E9E22] px-8 py-4 text-white font-semibold transition-all duration-300 hover:bg-[#4E861C] hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#5E9E22] focus:ring-offset-2"
             >
               Register Now <ArrowRight className="h-4 w-4" />
             </button>
@@ -96,16 +96,16 @@ export const Hero = ({ onRegister }) => {
             {cd.live ? (
               <>
                 <CountUnit value={cd.days} label="days" />
-                <span className="text-[#90E0EF] text-2xl font-display">:</span>
+                <span className="text-[#A9E2F5] text-2xl font-display">:</span>
                 <CountUnit value={cd.hours} label="hours" />
-                <span className="text-[#90E0EF] text-2xl font-display">:</span>
+                <span className="text-[#A9E2F5] text-2xl font-display">:</span>
                 <CountUnit value={cd.minutes} label="mins" />
-                <span className="text-[#90E0EF] text-2xl font-display">:</span>
+                <span className="text-[#A9E2F5] text-2xl font-display">:</span>
                 <CountUnit value={cd.seconds} label="secs" />
               </>
             ) : (
               <span data-testid="countdown-open" className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Early Bird Registrations <span className="text-[#90E0EF]">Open Now</span>
+                Early Bird Registrations <span className="text-[#A9E2F5]">Open Now</span>
               </span>
             )}
           </div>

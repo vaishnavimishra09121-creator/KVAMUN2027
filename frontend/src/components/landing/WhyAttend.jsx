@@ -1,4 +1,4 @@
-import { Trophy, Users, Award, Mic2, GraduationCap } from "lucide-react";
+import { Trophy, Users, Award, Mic2, GraduationCap, Bus } from "lucide-react";
 
 const points = [
   {
@@ -26,6 +26,11 @@ const points = [
     title: "Certificate of Merit",
     text: "Every delegate leaves with an official certificate of merit from Kaanger Valley MUN.",
   },
+  {
+    icon: Bus,
+    title: "Transport Available",
+    text: "Hassle-free travel — transport is available for delegates to and from the venue.",
+  },
 ];
 
 export const WhyAttend = () => (
@@ -36,28 +41,28 @@ export const WhyAttend = () => (
           <img
             src="https://images.pexels.com/photos/6172597/pexels-photo-6172597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
             alt="Delegate speaking at a podium"
-            className="rounded-lg w-full object-cover shadow-[0_12px_30px_rgba(42,157,143,0.15)]"
+            className="rounded-lg w-full object-cover shadow-[0_12px_30px_rgba(94,158,34,0.15)]"
           />
           <div className="absolute -bottom-6 -right-2 sm:-right-6 rounded-lg backdrop-blur-md bg-white/90 shadow-xl px-6 py-4 border border-[#E5E5E5]">
-            <p className="font-display text-2xl font-bold text-[#0077B6]">Class 6 &ndash; College</p>
+            <p className="font-display text-2xl font-bold text-[#1D9BD8]">Class 6 &ndash; College</p>
             <p className="text-xs uppercase tracking-widest text-[#4A4E69]">Open to all students</p>
           </div>
         </div>
         <div>
-          <p className="text-sm tracking-[0.3em] uppercase text-[#2A9D8F] font-semibold mb-4">
+          <p className="text-sm tracking-[0.3em] uppercase text-[#5E9E22] font-semibold mb-4">
             Why Delegates Choose Us
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#03045E] tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3D66] tracking-tight">
             More than a conference — a proving ground
           </h2>
           <div className="mt-10 space-y-8">
             {points.map((p) => (
               <div key={p.title} className="flex gap-5" data-testid={`why-${p.title.toLowerCase().replace(/\s/g, "-")}`}>
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#2A9D8F]/10 text-[#2A9D8F]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#5E9E22]/10 text-[#5E9E22]">
                   <p.icon className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-[#03045E]">{p.title}</h3>
+                  <h3 className="font-display text-xl font-bold text-[#0B3D66]">{p.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#4A4E69]">{p.text}</p>
                 </div>
               </div>

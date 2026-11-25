@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "When and where is the conference?",
-    a: "24th–25th April 2026 at Kaanger Valley Academy, Raipur, Chhattisgarh.",
+    a: "24th–25th April 2027 at Kaanger Valley Academy, Raipur, Chhattisgarh.",
   },
   {
     q: "What is the registration fee?",
@@ -35,8 +35,8 @@ const faqs = [
 export const FAQ = () => (
   <section id="faq" data-testid="faq-section" className="py-20 md:py-32 bg-white">
     <div className="max-w-3xl mx-auto px-6 md:px-12">
-      <p className="text-sm tracking-[0.3em] uppercase text-[#2A9D8F] font-semibold mb-4">FAQ</p>
-      <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#03045E] tracking-tight">
+      <p className="text-sm tracking-[0.3em] uppercase text-[#5E9E22] font-semibold mb-4">FAQ</p>
+      <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3D66] tracking-tight">
         Before you raise a placard
       </h2>
       <Accordion type="single" collapsible className="mt-10" data-testid="faq-accordion">
@@ -44,7 +44,7 @@ export const FAQ = () => (
           <AccordionItem key={i} value={`item-${i}`} className="border-[#E5E5E5]">
             <AccordionTrigger
               data-testid={`faq-question-${i}`}
-              className="text-left font-display text-lg font-semibold text-[#03045E] hover:text-[#0077B6] hover:no-underline"
+              className="text-left font-display text-lg font-semibold text-[#0B3D66] hover:text-[#1D9BD8] hover:no-underline"
             >
               {f.q}
             </AccordionTrigger>
