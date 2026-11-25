@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
@@ -36,12 +36,19 @@ function Landing() {
   );
 }
 
+function AdminShortLink() {
+  const [params] = useSearchParams();
+  const k = params.get("k");
+  return <Navigate to={k ? `/admin?key=${encodeURIComponent(k)}` : "/admin"} replace />;
+}
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/a" element={<AdminShortLink />} />
         <Route path="/kva" element={<KvaRegister />} />
       </Routes>
       <Toaster position="top-center" richColors />

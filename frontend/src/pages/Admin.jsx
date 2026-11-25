@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
+import { useSearchParams } from "react-router-dom";
 import { Lock, Loader2, RefreshCw, Users, Megaphone, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -23,7 +24,9 @@ const downloadCsv = (filename, headers, rows) => {
 };
 
 export default function Admin() {
-  const [key, setKey] = useState(sessionStorage.getItem("admin_key") || "");
+  const [params] = useSearchParams();
+  const urlKey = params.get("key") || "";
+  const [key, setKey] = useState(urlKey || sessionStorage.getItem("admin_key") || "");
   const [authed, setAuthed] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -50,6 +53,12 @@ export default function Admin() {
       setLoading(false);
     }
   };
+
+  // Auto-login when the key arrives in the link (…/admin?key=KVAMUN2027)
+  useEffect(() => {
+    if (urlKey && !authed) load(urlKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlKey]);
 
   if (!authed) {
     return (
