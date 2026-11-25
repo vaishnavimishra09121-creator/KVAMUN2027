@@ -328,9 +328,9 @@ export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
               </div>
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="portfolio_preference_2" className="text-[#0B3D66]">
-                  Portfolio Preference{" "}
+                  Committee Preference 2 Portfolio{" "}
                   <span className="text-[#4A4E69] font-normal">
-                    (for backup committee{form.committee_preference_2 ? "" : " — pick Committee 2 first"})
+                    (optional{form.committee_preference_2 ? "" : " — pick Committee 2 first"})
                   </span>
                 </Label>
                 <Input
