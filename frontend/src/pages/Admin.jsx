@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { Lock, Loader2, RefreshCw, Users, Megaphone } from "lucide-react";
+import { Lock, Loader2, RefreshCw, Users, Megaphone, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -10,6 +10,17 @@ const td = "px-4 py-3 text-sm text-[#0B3D66] whitespace-nowrap";
 
 const fmt = (iso) =>
   iso ? new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+
+const downloadCsv = (filename, headers, rows) => {
+  const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = [headers, ...rows].map((r) => r.map(esc).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+};
 
 export default function Admin() {
   const [key, setKey] = useState(sessionStorage.getItem("admin_key") || "");
@@ -101,6 +112,19 @@ export default function Admin() {
               ({delegates?.length ?? 0})
             </span>
           </h2>
+          <button
+            data-testid="export-delegates-btn"
+            onClick={() =>
+              downloadCsv(
+                "kvmun-delegates.csv",
+                ["Timestamp","Name","Email","Phone","Guardian","Guardian Phone","Class & School","Committee 1","Portfolio 1","Portfolio 2","Committee 2","Portfolio Backup","Code","Fee Due","Payment"],
+                (delegates || []).map((r) => [r.created_at, r.full_name, r.email, r.phone, r.guardian_name, r.guardian_phone, r.institution, r.committee_preference, r.portfolio_preference, r.portfolio_preference_alt, r.committee_preference_2, r.portfolio_preference_2, r.discount_code, r.fee_due, r.payment_status])
+              )
+            }
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1D9BD8] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#1283BC]"
+          >
+            <Download className="h-4 w-4" /> Download Spreadsheet (CSV)
+          </button>
           <div className="mt-4 overflow-x-auto rounded-lg bg-white border border-[#E5E5E5]">
             <table className="w-full" data-testid="delegates-table">
               <thead className="border-b border-[#E5E5E5] bg-[#F4F9F9]">
@@ -147,6 +171,19 @@ export default function Admin() {
               ({ambassadors?.length ?? 0})
             </span>
           </h2>
+          <button
+            data-testid="export-ambassadors-btn"
+            onClick={() =>
+              downloadCsv(
+                "kvmun-campus-ambassadors.csv",
+                ["Timestamp","Name","Grade","School","Contact","Email","Experience","Why Join"],
+                (ambassadors || []).map((c) => [c.created_at, c.full_name, c.grade, c.school, c.phone, c.email, c.experience, c.why_join])
+              )
+            }
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#5E9E22] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#4E861C]"
+          >
+            <Download className="h-4 w-4" /> Download Spreadsheet (CSV)
+          </button>
           <div className="mt-4 overflow-x-auto rounded-lg bg-white border border-[#E5E5E5]">
             <table className="w-full" data-testid="ambassadors-table">
               <thead className="border-b border-[#E5E5E5] bg-[#F4F9F9]">

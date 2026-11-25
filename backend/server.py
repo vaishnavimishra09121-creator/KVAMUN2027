@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import suppress
 from fastapi import FastAPI, APIRouter, Query, HTTPException, Request
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
