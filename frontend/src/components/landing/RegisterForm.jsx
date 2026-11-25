@@ -163,6 +163,18 @@ export const RegisterForm = ({ kva = false }) => {
             >
               Confirm on WhatsApp
             </a>
+            <p className="mt-4 text-sm text-[#4A4E69]">
+              Need to change something?{" "}
+              <a
+                data-testid="success-change-link"
+                href="https://wa.me/919179583102?text=Hello!%20I%20need%20to%20change%20my%20KVMUN%202027%20registration.%20My%20name%20is%3A%20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#5E9E22] hover:text-[#4E861C] underline underline-offset-4"
+              >
+                WhatsApp us anytime
+              </a>
+            </p>
           </div>
         ) : (
           <form
@@ -391,6 +403,18 @@ export const RegisterForm = ({ kva = false }) => {
             </div>
             <p className="mt-4 text-xs text-[#4A4E69] text-center">
               Online payment is being enabled — our team will share payment details on WhatsApp after you register.
+            </p>
+            <p className="mt-2 text-sm text-[#4A4E69] text-center">
+              Made a mistake or already registered?{" "}
+              <a
+                data-testid="change-registration-link"
+                href="https://wa.me/919179583102?text=Hello!%20I%20need%20to%20change%20my%20KVMUN%202027%20registration.%20My%20name%20is%3A%20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#5E9E22] hover:text-[#4E861C] underline underline-offset-4"
+              >
+                Message us on WhatsApp to change your registration
+              </a>
             </p>
           </form>
         )}

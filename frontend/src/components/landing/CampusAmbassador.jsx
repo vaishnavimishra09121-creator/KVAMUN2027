@@ -181,6 +181,18 @@ export const CampusAmbassador = () => {
                   )}
                 </button>
               </div>
+              <p className="mt-4 text-sm text-[#4A4E69] text-center">
+                Need to change an application you already sent?{" "}
+                <a
+                  data-testid="ca-change-link"
+                  href="https://wa.me/919179583102?text=Hello!%20I%20need%20to%20change%20my%20Campus%20Ambassador%20application.%20My%20name%20is%3A%20"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#5E9E22] hover:text-[#4E861C] underline underline-offset-4"
+                >
+                  Message us on WhatsApp
+                </a>
+              </p>
             </form>
           )}
         </div>
