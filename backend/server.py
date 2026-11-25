@@ -166,6 +166,14 @@ async def validate_discount_code(code: str = Query(min_length=2, max_length=40),
 async def create_registration(input: RegistrationCreate):
     if input.committee_preference_2 and not (input.portfolio_preference_2 or "").strip():
         raise HTTPException(status_code=400, detail="Portfolio preference is required for your backup committee")
+    existing = await db.registrations.find_one(
+        {"$or": [{"email": input.email.lower()}, {"phone": input.phone.strip()}]}, {"_id": 1}
+    )
+    if existing:
+        raise HTTPException(
+            status_code=409,
+            detail="This email or phone number is already registered. Contact us on WhatsApp if you need changes.",
+        )
     discount = 0
     code = None
     if input.discount_code and input.discount_code.strip():
@@ -207,6 +215,14 @@ def require_admin(request: Request, key: Optional[str] = None) -> None:
 
 @api_router.post("/campus-ambassadors", response_model=CampusAmbassador)
 async def create_campus_ambassador(input: CampusAmbassadorCreate):
+    existing = await db.campus_ambassadors.find_one(
+        {"$or": [{"email": input.email.lower()}, {"phone": input.phone.strip()}]}, {"_id": 1}
+    )
+    if existing:
+        raise HTTPException(
+            status_code=409,
+            detail="This email or phone number has already applied. Contact us on WhatsApp if you need changes.",
+        )
     ca = CampusAmbassador(**input.model_dump())
     doc = ca.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()
