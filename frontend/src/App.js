@@ -6,6 +6,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
 import { Committees } from "@/components/landing/Committees";
 import { WhyAttend } from "@/components/landing/WhyAttend";
+import { Gallery } from "@/components/landing/Gallery";
 import { Fees } from "@/components/landing/Fees";
 import { RegisterForm } from "@/components/landing/RegisterForm";
 import { CampusAmbassador } from "@/components/landing/CampusAmbassador";
@@ -25,6 +26,7 @@ function Landing() {
       <Hero onRegister={scrollToRegister} />
       <Committees />
       <WhyAttend />
+      <Gallery />
       <Fees onRegister={scrollToRegister} />
       <RegisterForm />
       <CampusAmbassador />
