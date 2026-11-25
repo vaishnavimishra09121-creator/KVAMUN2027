@@ -54,10 +54,13 @@ async def ensure_indexes() -> None:
 
 
 async def seed_discount_codes() -> None:
-    """Seed sample institutional codes once (idempotent)."""
+    """Institutional codes (idempotent)."""
     samples = [
-        {"code": "KAANGER100", "discount_amount": 100, "description": "Sample institutional code - Rs 100 off"},
-        {"code": "KVAEARLY", "discount_amount": 200, "description": "Sample institutional code - Rs 200 off"},
+        {"code": "NHGOEL100", "discount_amount": 100, "description": "NH Goel - Rs 100 off"},
+        {"code": "KVA100", "discount_amount": 100, "description": "KVA - Rs 100 off"},
+        {"code": "BVB100", "discount_amount": 100, "description": "BVB - Rs 100 off"},
+        {"code": "DPSR100", "discount_amount": 100, "description": "DPS Raipur - Rs 100 off"},
+        {"code": "BRIGHTON100", "discount_amount": 100, "description": "Brighton - Rs 100 off"},
     ]
     for s in samples:
         await db.discount_codes.update_one(
@@ -106,6 +109,7 @@ class RegistrationCreate(BaseModel):
     portfolio_preference_alt: str = Field(min_length=2, max_length=120)
     portfolio_preference_2: Optional[str] = Field(default=None, max_length=120)
     is_kva: bool = False
+    enrollment_number: Optional[str] = Field(default=None, max_length=40)
     discount_code: Optional[str] = Field(default=None, max_length=40)
 
 
@@ -125,6 +129,7 @@ class Registration(BaseModel):
     portfolio_preference_alt: str
     portfolio_preference_2: Optional[str] = None
     is_kva: bool = False
+    enrollment_number: Optional[str] = None
     discount_code: Optional[str] = None
     discount_applied: int = 0
     fee_due: int = BASE_FEE
@@ -163,6 +168,8 @@ async def validate_discount_code(code: str = Query(min_length=2, max_length=40),
 async def create_registration(input: RegistrationCreate):
     if input.committee_preference_2 and not (input.portfolio_preference_2 or "").strip():
         raise HTTPException(status_code=400, detail="Portfolio preference is required for your backup committee")
+    if input.is_kva and not (input.enrollment_number or "").strip():
+        raise HTTPException(status_code=400, detail="Enrollment number is required for KVA students")
     discount = 0
     code = None
     if input.discount_code and input.discount_code.strip():

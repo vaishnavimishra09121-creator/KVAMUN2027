@@ -37,6 +37,7 @@ export const RegisterForm = ({ kva = false }) => {
     guardian_name: "",
     guardian_phone: "",
     institution: "",
+    enrollment_number: "",
     committee_preference: "",
     committee_preference_2: "",
     portfolio_preference: "",
@@ -98,6 +99,7 @@ export const RegisterForm = ({ kva = false }) => {
       const { data } = await axios.post(`${API}/registrations`, {
         ...form,
         is_kva: kva,
+        enrollment_number: form.enrollment_number.trim() || null,
         committee_preference_2: form.committee_preference_2 || null,
         portfolio_preference: form.portfolio_preference.trim(),
         portfolio_preference_alt: form.portfolio_preference_alt.trim(),
@@ -236,6 +238,20 @@ export const RegisterForm = ({ kva = false }) => {
                   className={inputCls}
                 />
               </div>
+              {kva && (
+                <div className="space-y-2">
+                  <Label htmlFor="enrollment_number" className="text-[#0B3D66]">Enrollment Number</Label>
+                  <Input
+                    id="enrollment_number"
+                    data-testid="input-enrollment"
+                    required
+                    placeholder="Your KVA enrollment / roll number"
+                    value={form.enrollment_number}
+                    onChange={set("enrollment_number")}
+                    className={inputCls}
+                  />
+                </div>
+              )}
               <div className="space-y-2">
                 <Label className="text-[#0B3D66]">Committee Preference 1</Label>
                 <Select
