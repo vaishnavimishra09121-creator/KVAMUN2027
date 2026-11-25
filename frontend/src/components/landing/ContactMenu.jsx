@@ -45,7 +45,9 @@ export const ContactMenu = ({ variant = "hero", text }) => (
               className="flex flex-col items-start gap-0.5 py-3"
             >
               <span className="text-sm font-semibold text-[#0B3D66]">{c.name}</span>
-              <span className="text-xs text-[#4A4E69]">{c.label} &bull; {c.phone}</span>
+              <span className="text-xs text-[#4A4E69]">
+                {c.label !== c.name ? `${c.label} • ` : ""}{c.phone}
+              </span>
             </a>
           </DropdownMenuItem>
         ) : (

@@ -8,17 +8,17 @@ export const CONTACTS = [
   },
   {
     label: "Anushka Dahake",
-    name: "Number to be announced",
-    phone: "",
-    wa: "",
-    active: false,
+    name: "Anushka Dahake",
+    phone: "+91 88153 69738",
+    wa: "918815369738",
+    active: true,
   },
   {
     label: "Diksha Sehrawat",
-    name: "Number to be announced",
-    phone: "",
-    wa: "",
-    active: false,
+    name: "Diksha Sehrawat",
+    phone: "+91 81684 78459",
+    wa: "918168478459",
+    active: true,
   },
 ];
 
