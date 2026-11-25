@@ -39,8 +39,8 @@ export const WhyAttend = () => (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="relative">
           <img
-            src="https://images.pexels.com/photos/6172597/pexels-photo-6172597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-            alt="Delegate speaking at a podium"
+            src="https://customer-assets-0z36b82j.emergentagent.net/job_model-un-3--8bjbx6f6/artifacts/7230124125ee5bac__MG_7507.webp"
+            alt="KVA MUN delegate addressing the committee"
             className="rounded-lg w-full object-cover shadow-[0_12px_30px_rgba(94,158,34,0.15)]"
           />
           <div className="absolute -bottom-6 -right-2 sm:-right-6 rounded-lg backdrop-blur-md bg-white/90 shadow-xl px-6 py-4 border border-[#E5E5E5]">
