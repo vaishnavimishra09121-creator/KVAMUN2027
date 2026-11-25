@@ -17,7 +17,7 @@ const BASE_FEE = 1199;
 
 const committees = [
   "UN Trade And Development",
-  "UNGA",
+  "UNGA: SOCHUM",
   "Lok Sabha",
   "Law Commission of India",
   "IPL Auction",

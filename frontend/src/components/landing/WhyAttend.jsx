@@ -9,7 +9,7 @@ const points = [
   {
     icon: Users,
     title: "Quality Committees",
-    text: "Seven carefully crafted committees, from the UN General Assembly to a classified crisis cell.",
+    text: "Seven carefully crafted committees, from UNGA: SOCHUM to a classified crisis cell.",
   },
   {
     icon: Mic2,

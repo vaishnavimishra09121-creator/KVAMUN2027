@@ -8,7 +8,7 @@ const committees = [
     icon: Globe2,
   },
   {
-    name: "UN General Assembly",
+    name: "UNGA: SOCHUM",
     agenda:
       "Social, humanitarian & cultural issues — deliberation on linguistic, cultural and religious minorities with special emphasis on China's Unity Law.",
     icon: Users,
