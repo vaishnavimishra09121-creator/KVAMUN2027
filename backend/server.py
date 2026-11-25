@@ -62,6 +62,14 @@ async def seed_discount_codes() -> None:
         {"code": "BVB100", "discount_amount": 100, "description": "BVB - Rs 100 off"},
         {"code": "DPSR100", "discount_amount": 100, "description": "DPS Raipur - Rs 100 off"},
         {"code": "BRIGHTON100", "discount_amount": 100, "description": "Brighton - Rs 100 off"},
+        {"code": "KPSD100", "discount_amount": 100, "description": "KPS D - Rs 100 off"},
+        {"code": "KPSB100", "discount_amount": 100, "description": "KPS B - Rs 100 off"},
+        {"code": "KPST100", "discount_amount": 100, "description": "KPS T - Rs 100 off"},
+        {"code": "KPSS100", "discount_amount": 100, "description": "KPS S - Rs 100 off"},
+        {"code": "MGM100", "discount_amount": 100, "description": "MGM - Rs 100 off"},
+        {"code": "KVGS100", "discount_amount": 100, "description": "KVGS - Rs 100 off"},
+        {"code": "AARAMBH100", "discount_amount": 100, "description": "Aarambh - Rs 100 off"},
+        {"code": "RKC100", "discount_amount": 100, "description": "RKC - Rs 100 off"},
     ]
     for s in samples:
         await db.discount_codes.update_one(
