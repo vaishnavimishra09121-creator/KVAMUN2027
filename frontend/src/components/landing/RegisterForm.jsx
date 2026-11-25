@@ -27,7 +27,7 @@ const committees = [
 const inputCls =
   "bg-white border-[#E5E5E5] text-[#0B3D66] placeholder:text-[#4A4E69]/50 focus-visible:ring-[#5E9E22] h-12";
 
-export const RegisterForm = ({ kva = false }) => {
+export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
   const BASE_FEE = kva ? 799 : 1199;
   const formRef = useRef(null);
   const [form, setForm] = useState({
@@ -98,6 +98,7 @@ export const RegisterForm = ({ kva = false }) => {
       const { data } = await axios.post(`${API}/registrations`, {
         ...form,
         is_kva: kva,
+        kva_access: kva ? kvaAccess : null,
         committee_preference_2: form.committee_preference_2 || null,
         portfolio_preference: form.portfolio_preference.trim(),
         portfolio_preference_alt: form.portfolio_preference_alt.trim(),

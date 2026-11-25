@@ -27,6 +27,7 @@ BASE_FEE = 1199
 KVA_FEE = 799
 
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "")
+KVA_ACCESS_CODE = os.environ.get("KVA_ACCESS_CODE", "")
 
 INDEXES: dict[str, list[IndexModel]] = {
     "registrations": [
@@ -109,6 +110,7 @@ class RegistrationCreate(BaseModel):
     portfolio_preference_alt: str = Field(min_length=2, max_length=120)
     portfolio_preference_2: Optional[str] = Field(default=None, max_length=120)
     is_kva: bool = False
+    kva_access: Optional[str] = Field(default=None, max_length=40)
     discount_code: Optional[str] = Field(default=None, max_length=40)
 
 
@@ -162,6 +164,11 @@ async def validate_discount_code(code: str = Query(min_length=2, max_length=40),
     }
 
 
+@api_router.get("/kva/verify")
+async def kva_verify(code: str = Query(min_length=2, max_length=40)):
+    return {"valid": code.strip().upper() == KVA_ACCESS_CODE}
+
+
 @api_router.post("/registrations", response_model=Registration)
 async def create_registration(input: RegistrationCreate):
     if input.committee_preference_2 and not (input.portfolio_preference_2 or "").strip():
@@ -174,6 +181,8 @@ async def create_registration(input: RegistrationCreate):
             status_code=409,
             detail="This email or phone number is already registered. Contact us on WhatsApp if you need changes.",
         )
+    if input.is_kva and (input.kva_access or "").strip().upper() != KVA_ACCESS_CODE:
+        raise HTTPException(status_code=403, detail="Invalid KVA student access code")
     discount = 0
     code = None
     if input.discount_code and input.discount_code.strip():
