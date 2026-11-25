@@ -54,7 +54,7 @@ export const CampusAmbassador = () => {
     try {
       const { data } = await axios.post(`${API}/campus-ambassadors`, {
         ...form,
-        experience: form.experience.trim() || null,
+        experience: form.experience.trim(),
       });
       setDone(data);
       toast.success("Application received!");
@@ -138,10 +138,10 @@ export const CampusAmbassador = () => {
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="ca_experience" className="text-[#0B3D66]">
-                    Previous MUN / CA / OC Experience <span className="text-[#4A4E69] font-normal">(optional)</span>
+                    Previous MUN / CA / OC Experience
                   </Label>
-                  <Textarea id="ca_experience" data-testid="ca-input-experience"
-                    placeholder="e.g. Delegate at ABC MUN 2025, OC member at XYZ..."
+                  <Textarea id="ca_experience" data-testid="ca-input-experience" required
+                    placeholder="e.g. Delegate at ABC MUN 2025, OC member at XYZ... (write 'None' if first time)"
                     value={form.experience} onChange={set("experience")}
                     className="bg-white border-[#E5E5E5] text-[#0B3D66] placeholder:text-[#4A4E69]/50 focus-visible:ring-[#5E9E22] min-h-24" />
                 </div>

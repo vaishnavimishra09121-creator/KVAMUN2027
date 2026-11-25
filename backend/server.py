@@ -67,7 +67,7 @@ class CampusAmbassadorCreate(BaseModel):
     school: str = Field(min_length=2, max_length=200)
     phone: str = Field(min_length=8, max_length=20)
     email: EmailStr
-    experience: Optional[str] = Field(default=None, max_length=1000)
+    experience: str = Field(min_length=2, max_length=1000)
     why_join: str = Field(min_length=2, max_length=1000)
 
 
@@ -80,7 +80,7 @@ class CampusAmbassador(BaseModel):
     school: str
     phone: str
     email: str
-    experience: Optional[str] = None
+    experience: str
     why_join: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
