@@ -30,6 +30,10 @@ const faqs = [
     q: "Will I get a certificate?",
     a: "Yes — every delegate receives an official certificate of merit, and outstanding delegates across committees win cash prizes.",
   },
+  {
+    q: "How do I contact the team?",
+    a: "WhatsApp us on +91 91795 83102 or email your enquiry to kvamun2.0@gmail.com — we reply within a day.",
+  },
 ];
 
 export const FAQ = () => (

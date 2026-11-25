@@ -1,4 +1,4 @@
-import { MapPin, CalendarDays, MessageCircle } from "lucide-react";
+import { MapPin, CalendarDays, MessageCircle, Mail } from "lucide-react";
 import { CONTACTS, waLink } from "./contacts";
 
 export const Footer = () => (
@@ -35,8 +35,7 @@ export const Footer = () => (
           </a>
           <div className="space-y-2 text-sm text-white/80">
             <p className="text-xs uppercase tracking-widest text-[#A9E2F5]">WhatsApp Us</p>
-            {CONTACTS.map((c, i) =>
-              c.active ? (
+            {CONTACTS.map((c, i) => c.active ? (
                 <a
                   key={i}
                   data-testid={`footer-whatsapp-link-${i}`}
@@ -53,6 +52,13 @@ export const Footer = () => (
                 </p>
               )
             )}
+            <a
+              data-testid="footer-email-link"
+              href="mailto:kvamun2.0@gmail.com"
+              className="flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
+            >
+              <Mail className="h-4 w-4 text-[#5E9E22]" /> kvamun2.0@gmail.com
+            </a>
           </div>
         </div>
       </div>
