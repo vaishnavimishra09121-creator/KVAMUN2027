@@ -1,0 +1,208 @@
+{
+  "typography": {
+    "headings": {
+      "family": "Playfair Display, serif",
+      "weights": ["600", "700", "800"],
+      "usage": "Used for all main section titles, committee names, and the primary hero headline. Conveys institutional prestige, tradition, and academic excellence."
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Used for all descriptions, form labels, and UI elements. Ensures high legibility and a clean, modern contrast to the serif headings."
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tight leading-none",
+      "h2": "text-3xl sm:text-4xl tracking-tight",
+      "h3": "text-2xl sm:text-3xl",
+      "h4": "text-xl",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-wide uppercase"
+    }
+  },
+  "colors": {
+    "archetype": "Organic & Earthy mixed with Swiss Clarity",
+    "palette": {
+      "background": "#F4F9F9",
+      "surface": "#FFFFFF",
+      "primary": "#0077B6",
+      "primary_hover": "#023E8A",
+      "secondary": "#2A9D8F",
+      "secondary_hover": "#21867A",
+      "accent": "#90E0EF",
+      "text_main": "#03045E",
+      "text_muted": "#4A4E69",
+      "border": "#E5E5E5"
+    },
+    "usage": {
+      "hero_overlay": "bg-gradient-to-r from-[#03045E]/80 to-[#0077B6]/60",
+      "committee_cards": "bg-white border-[#E5E5E5] hover:border-[#2A9D8F]",
+      "cta_button": "bg-[#2A9D8F] text-white hover:bg-[#21867A]",
+      "secondary_button": "bg-[#0077B6] text-white hover:bg-[#023E8A]"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "card": "shadow-[0_4px_20px_rgba(0,119,182,0.08)]",
+      "hover": "shadow-[0_12px_30px_rgba(42,157,143,0.15)]"
+    },
+    "borders": {
+      "radius": "rounded-lg",
+      "style": "border border-border/50"
+    },
+    "glassmorphism": {
+      "header": "backdrop-blur-xl bg-white/80 border-b border-border/40",
+      "floating_card": "backdrop-blur-md bg-white/90 shadow-xl"
+    }
+  },
+  "grids_and_layouts": {
+    "spacing": {
+      "section_padding": "py-20 md:py-32",
+      "container": "max-w-7xl mx-auto px-6 md:px-12",
+      "gap": "gap-8 md:gap-12"
+    },
+    "structures": {
+      "hero": "min-h-[90vh] flex items-center justify-center relative overflow-hidden",
+      "committees": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+      "why_attend": "grid grid-cols-1 md:grid-cols-3 gap-8",
+      "form_layout": "grid grid-cols-1 md:grid-cols-2 gap-6"
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-in-out",
+    "hover_effects": {
+      "cards": "-translate-y-2 scale-[1.01]",
+      "buttons": "scale-105"
+    },
+    "entrance": "staggered fade-in-up for lists and grids"
+  },
+  "accessibility": {
+    "contrast": "All text must pass WCAG AA contrast ratio against backgrounds.",
+    "focus": "focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] focus:ring-offset-2",
+    "aria": "Include aria-labels for all icon-only buttons and image alt tags."
+  },
+  "media": {
+    "image_treatment": "Images should have a subtle darkening overlay when text is placed on top. Use rounded corners (rounded-lg) for standalone images."
+  },
+  "image_urls": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1623278589094-6741f418d3bf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxtb2RlbCUyMHVuaXRlZCUyMG5hdGlvbnMlMjBkZWxlZ2F0ZXxlbnwwfHx8fDE3OTU2MTQ0MTN8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Hero Section",
+      "description": "The entrance to the United Nations building, conveying global importance and prestige."
+    },
+    "about_section": {
+      "url": "https://images.pexels.com/photos/6172597/pexels-photo-6172597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "Why Attend / About",
+      "description": "A confident woman speaking at a podium, representing student diplomacy and public speaking."
+    },
+    "committees_background": {
+      "url": "https://images.pexels.com/photos/11329863/pexels-photo-11329863.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "Committees Section",
+      "description": "A diverse crowd seated in an auditorium, engaged in an indoor event, representing committee sessions."
+    },
+    "gavel_iconography": {
+      "url": "https://images.unsplash.com/photo-1767972159871-b9f5d320be2b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxqdWRnZSUyMGdhdmVsfGVufDB8fHx8MTc5NTYxNDQxOHww&ixlib=rb-4.1.0&q=85",
+      "category": "Rules / Law Commission",
+      "description": "A wooden gavel resting on a closed book."
+    }
+  },
+  "build_manifest": {
+    "conference_details": {
+      "name": "Kaanger Valley Model United Nations 2027",
+      "dates": "24th–25th April 2026",
+      "venue": "Kaanger Valley Academy, Raipur, Chhattisgarh",
+      "eligibility": "Class 6th to College Students",
+      "fees": {
+        "early_bird": "₹1199",
+        "description": "Early bird registration fee"
+      },
+      "contact": {
+        "whatsapp": "+91 91795 83102"
+      }
+    },
+    "selling_points": [
+      "Cash Prizes",
+      "Quality Committees",
+      "Certificate of Merit"
+    ],
+    "committees": [
+      {
+        "name": "United Nations Trade And Development",
+        "agenda": "Addressing the rapid demand for critical minerals with special emphasis on semi-conductor value chain development."
+      },
+      {
+        "name": "United Nations General Assembly",
+        "agenda": "Social, humanitarian, and cultural issues — Deliberation on linguistic, cultural and religious minorities with special emphasis on China's Unity Law."
+      },
+      {
+        "name": "Lok Sabha",
+        "agenda": "Deliberation on the DPDP bill and its impact on investigative journalism."
+      },
+      {
+        "name": "Law Commission of India",
+        "agenda": "Deliberation on the need for Uniform Civil Code with special emphasis on rights for women, transgenders, religious minorities and same-sex couples."
+      },
+      {
+        "name": "IPL",
+        "agenda": "Auction"
+      },
+      {
+        "name": "CCC",
+        "agenda": "Classified"
+      },
+      {
+        "name": "International Press",
+        "agenda": "Journalism, Photography, Videography"
+      }
+    ],
+    "registration_form": {
+      "fields": [
+        {"name": "full_name", "type": "text", "label": "Full Name", "required": true},
+        {"name": "email", "type": "email", "label": "Email Address", "required": true},
+        {"name": "phone", "type": "tel", "label": "Phone/WhatsApp Number", "required": true},
+        {"name": "institution", "type": "text", "label": "Class & School/College", "required": true},
+        {
+          "name": "committee_preference",
+          "type": "select",
+          "label": "Committee Preference",
+          "options": [
+            "UN Trade And Development",
+            "UNGA",
+            "Lok Sabha",
+            "Law Commission of India",
+            "IPL Auction",
+            "CCC",
+            "International Press"
+          ],
+          "required": true
+        },
+        {"name": "discount_code", "type": "text", "label": "Institutional Discount Code", "required": false, "note": "Enter code to see adjusted fee"}
+      ]
+    },
+    "conversion_wiring": {
+      "primary_action": "registration_form",
+      "secondary_action": "whatsapp_contact",
+      "whatsapp_number": "+919179583102",
+      "whatsapp_message": "Hello! I am interested in registering for Kaanger Valley MUN 2027."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build a single-page landing page optimized for high-conversion event registration.",
+    "Implement a sticky navigation bar with a clear 'Register Now' CTA that scrolls to the form.",
+    "The Hero section MUST feature the conference dates (24th-25th April 2026) prominently, along with a countdown timer to the event.",
+    "Use the Playfair Display font for all headings to ensure an academic and prestigious feel. Import it via Google Fonts.",
+    "The Committees section should be a dense grid of cards. Each card must have a distinct hover state (lift and shadow) and clearly display the committee name and agenda.",
+    "The registration form MUST include the 'Institutional Discount Code' field. When users type in this field, show a subtle UI hint that the fee (₹1199) will be adjusted.",
+    "Include a floating WhatsApp contact button in the bottom right corner linked to +91 91795 83102.",
+    "Do NOT use transparent backgrounds for the dropdowns or form inputs. Ensure high contrast.",
+    "Ensure the entire UI adheres to the Sky Blue and Green color scheme provided."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not converge toward generic outputs. Use layered design elements with z-index hierarchy.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Every interaction needs micro-animations - hover states, transitions. Exclude transforms from universal transitions.",
+    "Do not center align the app container text globally.",
+    "Always use modern button styles (e.g., rounded-md or pill-shaped) with interaction animations.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc. for icons.",
+    "Include data-testid attributes on all interactive elements (buttons, inputs, links, forms) for testing."
+  ]
+}

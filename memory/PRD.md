@@ -1,0 +1,28 @@
+# Kaanger Valley Model United Nations 2027 — PRD
+
+## Original Problem Statement
+Build a MUN registration landing page. Dates: 24th–25th April 2026. Committees: UN Trade And Development (critical minerals / semiconductor value chain), UNGA SOCHUM (linguistic/cultural/religious minorities, China's Unity Law), Lok Sabha (DPDP bill & investigative journalism), Law Commission of India (Uniform Civil Code), IPL (Auction), CCC (classified), International Press (Journalism/Photography/Videography). Eligibility: Class 6th to college students. Early bird fee: ₹1199.
+
+## Discovery Answers (user, verbatim)
+- Conference name: Kaanger Valley Model United Nations 2027
+- Goal: Take registrations
+- Venue: One venue in person — Kaanger Valley Academy, Raipur, Chhattisgarh (Maps link: https://maps.app.goo.gl/Gi1aoJT4WUDwu8R97)
+- Differentiator (owner's words): cash price, quality committees and certificate of merit
+- Reach-out: Registration form + payment AND WhatsApp/call button (+91 91795 83102)
+- Payment provider: will provide later (deferred — form collects registrations, payment MOCKED/deferred)
+- Later additions: institutional discount code field; sky blue + green colour scheme; perks: public speaking/negotiation/policy debate skills, preparatory mock sessions for first-timers
+
+## Architecture
+- FastAPI backend (/app/backend/server.py): POST /api/registrations, GET /api/registrations, GET /api/discount-codes/validate, GET /api/fee. MongoDB collections: registrations, discount_codes. Sample codes seeded idempotently: KAANGER100 (₹100 off), KVAEARLY (₹200 off).
+- React frontend single-page landing: Navbar, Hero (countdown with "Registrations Open" fallback), Committees grid (7), WhyAttend (5 perks), Fees (₹1199 early bird), RegisterForm (live discount validation), FAQ, Footer, floating WhatsApp button (+919179583102).
+- Design: sky blue (#0077B6) + green/teal (#2A9D8F) on light background, Playfair Display headings + IBM Plex Sans body (design_guidelines.json).
+
+## What's Been Implemented
+- 2026-11-25: Full landing page + registration backend; institutional discount codes with live validation and fee adjustment; Google Maps venue link; WhatsApp float/contact buttons; countdown with open-state fallback; perks (skills + mock sessions) added; verified e2e (form submit with KAANGER100 → fee ₹1099, success screen).
+
+## Backlog
+- P0: Payment gateway (Razorpay/Stripe) once user provides keys — collect ₹ fee_due online
+- P0: Real institutional discount codes from the user (current KAANGER100/KVAEARLY are samples)
+- P1: Admin view/export of registrations (GET /api/registrations exists but is unprotected)
+- P1: Email confirmation to delegates (Resend)
+- P2: Committee preference 2nd/3rd choice, delegate capacity limits

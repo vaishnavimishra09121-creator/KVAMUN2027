@@ -1,0 +1,269 @@
+import { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import { toast } from "sonner";
+import { BadgeCheck, Loader2, Tag } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const BASE_FEE = 1199;
+
+const committees = [
+  "UN Trade And Development",
+  "UNGA",
+  "Lok Sabha",
+  "Law Commission of India",
+  "IPL Auction",
+  "CCC",
+  "International Press",
+];
+
+const inputCls =
+  "bg-white border-[#E5E5E5] text-[#03045E] placeholder:text-[#4A4E69]/50 focus-visible:ring-[#2A9D8F] h-12";
+
+export const RegisterForm = () => {
+  const formRef = useRef(null);
+  const [form, setForm] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    institution: "",
+    committee_preference: "",
+    discount_code: "",
+  });
+  const [discount, setDiscount] = useState(null); // {valid, discount_amount, fee_due}
+  const [checking, setChecking] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(null);
+
+  useEffect(() => {
+    const code = form.discount_code.trim();
+    if (code.length < 3) {
+      setDiscount(null);
+      return;
+    }
+    const t = setTimeout(async () => {
+      setChecking(true);
+      try {
+        const { data } = await axios.get(`${API}/discount-codes/validate`, {
+          params: { code },
+        });
+        setDiscount(data);
+      } catch {
+        setDiscount(null);
+      } finally {
+        setChecking(false);
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, [form.discount_code]);
+
+  const feeDue = discount?.valid ? discount.fee_due : BASE_FEE;
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!form.committee_preference) {
+      toast.error("Please choose a committee preference");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const { data } = await axios.post(`${API}/registrations`, {
+        ...form,
+        discount_code: form.discount_code.trim() || null,
+      });
+      setDone(data);
+      toast.success("Registration received!");
+    } catch (err) {
+      toast.error(err?.response?.data?.detail || "Registration failed. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="register" data-testid="register-section" className="py-20 md:py-32 bg-[#F4F9F9]">
+      <div className="max-w-4xl mx-auto px-6 md:px-12" ref={formRef}>
+        <p className="text-sm tracking-[0.3em] uppercase text-[#2A9D8F] font-semibold mb-4">
+          Delegate Registration
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#03045E] tracking-tight">
+          Reserve your seat at the table
+        </h2>
+
+        {done ? (
+          <div
+            data-testid="registration-success"
+            className="mt-12 rounded-lg bg-white border border-[#2A9D8F]/40 p-10 text-center shadow-[0_12px_30px_rgba(42,157,143,0.15)]"
+          >
+            <BadgeCheck className="mx-auto h-14 w-14 text-[#2A9D8F]" />
+            <h3 className="mt-4 font-display text-2xl font-bold text-[#03045E]">
+              You&rsquo;re registered, {done.full_name.split(" ")[0]}!
+            </h3>
+            <p className="mt-3 text-[#4A4E69] text-sm sm:text-base max-w-md mx-auto">
+              Committee preference: <strong>{done.committee_preference}</strong>.
+              Fee due: <strong>&#8377;{done.fee_due}</strong>
+              {done.discount_applied > 0 && (
+                <> (institutional discount of &#8377;{done.discount_applied} applied)</>
+              )}
+              . Our team will reach out on WhatsApp with payment details shortly.
+            </p>
+            <a
+              data-testid="success-whatsapp-btn"
+              href="https://wa.me/919179583102?text=Hello!%20I%20just%20registered%20for%20Kaanger%20Valley%20MUN%202027."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#2A9D8F] px-8 py-3 text-white font-semibold transition-all duration-300 hover:bg-[#21867A] hover:scale-105"
+            >
+              Confirm on WhatsApp
+            </a>
+          </div>
+        ) : (
+          <form
+            data-testid="registration-form"
+            onSubmit={submit}
+            className="mt-12 rounded-lg bg-white border border-[#E5E5E5] p-8 sm:p-10 shadow-[0_4px_20px_rgba(0,119,182,0.08)]"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="full_name" className="text-[#03045E]">Full Name</Label>
+                <Input
+                  id="full_name"
+                  data-testid="input-full-name"
+                  required
+                  placeholder="Aarav Sharma"
+                  value={form.full_name}
+                  onChange={set("full_name")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-[#03045E]">Email Address</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  data-testid="input-email"
+                  required
+                  placeholder="you@school.edu"
+                  value={form.email}
+                  onChange={set("email")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone" className="text-[#03045E]">Phone / WhatsApp Number</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  data-testid="input-phone"
+                  required
+                  placeholder="+91 98XXXXXX01"
+                  value={form.phone}
+                  onChange={set("phone")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="institution" className="text-[#03045E]">Class &amp; School / College</Label>
+                <Input
+                  id="institution"
+                  data-testid="input-institution"
+                  required
+                  placeholder="Class 11, Kaanger Valley Academy"
+                  value={form.institution}
+                  onChange={set("institution")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[#03045E]">Committee Preference</Label>
+                <Select
+                  value={form.committee_preference}
+                  onValueChange={(v) => setForm((f) => ({ ...f, committee_preference: v }))}
+                >
+                  <SelectTrigger data-testid="select-committee" className={inputCls}>
+                    <SelectValue placeholder="Choose a committee" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white">
+                    {committees.map((c) => (
+                      <SelectItem key={c} value={c} data-testid={`committee-option-${c.toLowerCase().replace(/[^a-z]/g, "-")}`}>
+                        {c}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="discount_code" className="text-[#03045E]">
+                  Institutional Discount Code <span className="text-[#4A4E69] font-normal">(optional)</span>
+                </Label>
+                <div className="relative">
+                  <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4E69]/50" />
+                  <Input
+                    id="discount_code"
+                    data-testid="input-discount-code"
+                    placeholder="Enter code"
+                    value={form.discount_code}
+                    onChange={set("discount_code")}
+                    className={`${inputCls} pl-10 uppercase`}
+                  />
+                  {checking && (
+                    <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-[#0077B6]" />
+                  )}
+                </div>
+                {discount?.valid && (
+                  <p data-testid="discount-valid-msg" className="text-sm text-[#2A9D8F] font-medium">
+                    Code applied — &#8377;{discount.discount_amount} off
+                  </p>
+                )}
+                {discount && !discount.valid && form.discount_code.trim().length >= 3 && !checking && (
+                  <p data-testid="discount-invalid-msg" className="text-sm text-red-500">
+                    This code isn&rsquo;t valid
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-lg bg-[#F4F9F9] border border-[#E5E5E5] px-6 py-5">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-[#4A4E69]">Early bird fee</p>
+                <p data-testid="fee-summary" className="font-display text-3xl font-bold text-[#03045E]">
+                  &#8377;{feeDue}
+                  {discount?.valid && (
+                    <span className="ml-3 text-lg text-[#4A4E69]/60 line-through">&#8377;{BASE_FEE}</span>
+                  )}
+                </p>
+              </div>
+              <button
+                type="submit"
+                data-testid="registration-submit-btn"
+                disabled={submitting}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0077B6] px-10 py-4 text-white font-semibold transition-all duration-300 hover:bg-[#023E8A] hover:scale-105 disabled:opacity-60 disabled:hover:scale-100 focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] focus:ring-offset-2"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" /> Submitting...
+                  </>
+                ) : (
+                  "Submit Registration"
+                )}
+              </button>
+            </div>
+            <p className="mt-4 text-xs text-[#4A4E69] text-center">
+              Online payment is being enabled — our team will share payment details on WhatsApp after you register.
+            </p>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+};
