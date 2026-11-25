@@ -344,35 +344,37 @@ export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
                   className={`${inputCls} disabled:opacity-50`}
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="discount_code" className="text-[#0B3D66]">
-                  Institutional Discount Code <span className="text-[#4A4E69] font-normal">(optional)</span>
-                </Label>
-                <div className="relative">
-                  <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4E69]/50" />
-                  <Input
-                    id="discount_code"
-                    data-testid="input-discount-code"
-                    placeholder="Enter code"
-                    value={form.discount_code}
-                    onChange={set("discount_code")}
-                    className={`${inputCls} pl-10 uppercase`}
-                  />
-                  {checking && (
-                    <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-[#1D9BD8]" />
+              {!kva && (
+                <div className="space-y-2">
+                  <Label htmlFor="discount_code" className="text-[#0B3D66]">
+                    Institutional Discount Code <span className="text-[#4A4E69] font-normal">(optional)</span>
+                  </Label>
+                  <div className="relative">
+                    <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4E69]/50" />
+                    <Input
+                      id="discount_code"
+                      data-testid="input-discount-code"
+                      placeholder="Enter code"
+                      value={form.discount_code}
+                      onChange={set("discount_code")}
+                      className={`${inputCls} pl-10 uppercase`}
+                    />
+                    {checking && (
+                      <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-[#1D9BD8]" />
+                    )}
+                  </div>
+                  {discount?.valid && (
+                    <p data-testid="discount-valid-msg" className="text-sm text-[#5E9E22] font-medium">
+                      Code applied — &#8377;{discount.discount_amount} off
+                    </p>
+                  )}
+                  {discount && !discount.valid && form.discount_code.trim().length >= 3 && !checking && (
+                    <p data-testid="discount-invalid-msg" className="text-sm text-red-500">
+                      This code isn&rsquo;t valid
+                    </p>
                   )}
                 </div>
-                {discount?.valid && (
-                  <p data-testid="discount-valid-msg" className="text-sm text-[#5E9E22] font-medium">
-                    Code applied — &#8377;{discount.discount_amount} off
-                  </p>
-                )}
-                {discount && !discount.valid && form.discount_code.trim().length >= 3 && !checking && (
-                  <p data-testid="discount-invalid-msg" className="text-sm text-red-500">
-                    This code isn&rsquo;t valid
-                  </p>
-                )}
-              </div>
+              )}
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-lg bg-[#F4F9F9] border border-[#E5E5E5] px-6 py-5">

@@ -197,7 +197,7 @@ async def create_registration(input: RegistrationCreate):
         raise HTTPException(status_code=403, detail="Invalid KVA student access code")
     discount = 0
     code = None
-    if input.discount_code and input.discount_code.strip():
+    if input.discount_code and input.discount_code.strip() and not input.is_kva:
         code = input.discount_code.strip().upper()
         doc = await db.discount_codes.find_one({"code": code}, {"_id": 0})
         if not doc:
