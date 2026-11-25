@@ -36,6 +36,12 @@ export const Fees = ({ onRegister }) => (
             Open to students from Class 6th to College. Have an institutional code?
             Apply it in the form for an instant discount.
           </p>
+          <p className="mt-3 text-white/70 text-base">
+            KVA student?{" "}
+            <a href="/kva" data-testid="fees-kva-link" className="font-semibold text-[#A9E2F5] hover:text-white underline underline-offset-4">
+              Your fee is &#8377;799 — register here
+            </a>
+          </p>
           <button
             data-testid="fees-register-btn"
             onClick={onRegister}

@@ -129,6 +129,15 @@ export const RegisterForm = ({ kva = false }) => {
             Special early bird fee for KVA students: <strong className="text-[#0B3D66]">&#8377;799</strong>
           </p>
         )}
+        {!kva && (
+          <p className="mt-3 text-[#4A4E69] text-sm sm:text-base">
+            Studying at Kaanger Valley Academy?{" "}
+            <a href="/kva" data-testid="kva-page-link" className="font-semibold text-[#5E9E22] hover:text-[#4E861C] underline underline-offset-4">
+              Register on the KVA students page
+            </a>{" "}
+            for the special &#8377;799 fee.
+          </p>
+        )}
 
         {done ? (
           <div
