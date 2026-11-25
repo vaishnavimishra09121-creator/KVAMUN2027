@@ -21,7 +21,7 @@ const committees = [
   "Lok Sabha",
   "Law Commission of India",
   "IPL Auction",
-  "CCC",
+  "Continuous Crisis Committee (CCC)",
   "International Press",
 ];
 
@@ -34,10 +34,14 @@ export const RegisterForm = () => {
     full_name: "",
     email: "",
     phone: "",
+    guardian_name: "",
+    guardian_phone: "",
     institution: "",
     committee_preference: "",
     committee_preference_2: "",
     portfolio_preference: "",
+    portfolio_preference_alt: "",
+    portfolio_preference_2: "",
     discount_code: "",
   });
   const [discount, setDiscount] = useState(null); // {valid, discount_amount, fee_due}
@@ -77,12 +81,26 @@ export const RegisterForm = () => {
       toast.error("Please choose a committee preference");
       return;
     }
+    if (form.portfolio_preference.trim().length < 2) {
+      toast.error("Please enter your portfolio preference");
+      return;
+    }
+    if (form.portfolio_preference_alt.trim().length < 2) {
+      toast.error("Please enter a second portfolio preference for Committee 1");
+      return;
+    }
+    if (form.committee_preference_2 && form.portfolio_preference_2.trim().length < 2) {
+      toast.error("Please enter a portfolio preference for your backup committee");
+      return;
+    }
     setSubmitting(true);
     try {
       const { data } = await axios.post(`${API}/registrations`, {
         ...form,
         committee_preference_2: form.committee_preference_2 || null,
-        portfolio_preference: form.portfolio_preference.trim() || null,
+        portfolio_preference: form.portfolio_preference.trim(),
+        portfolio_preference_alt: form.portfolio_preference_alt.trim(),
+        portfolio_preference_2: form.portfolio_preference_2.trim() || null,
         discount_code: form.discount_code.trim() || null,
       });
       setDone(data);
@@ -177,8 +195,32 @@ export const RegisterForm = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="institution" className="text-[#0B3D66]">Class &amp; School / College</Label>
+                <Label htmlFor="guardian_name" className="text-[#0B3D66]">Guardian's Name</Label>
                 <Input
+                  id="guardian_name"
+                  data-testid="input-guardian-name"
+                  required
+                  placeholder="Parent / guardian full name"
+                  value={form.guardian_name}
+                  onChange={set("guardian_name")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="guardian_phone" className="text-[#0B3D66]">Guardian's Contact Number</Label>
+                <Input
+                  id="guardian_phone"
+                  type="tel"
+                  data-testid="input-guardian-phone"
+                  required
+                  placeholder="+91 98XXXXXX01"
+                  value={form.guardian_phone}
+                  onChange={set("guardian_phone")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="institution" className="text-[#0B3D66]">Class &amp; School / College</Label><Input
                   id="institution"
                   data-testid="input-institution"
                   required
@@ -228,17 +270,50 @@ export const RegisterForm = () => {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2 md:col-span-2">
+              <div className="space-y-2">
                 <Label htmlFor="portfolio_preference" className="text-[#0B3D66]">
-                  Portfolio Preference <span className="text-[#4A4E69] font-normal">(optional)</span>
+                  Portfolio Preference 1 <span className="text-[#4A4E69] font-normal">(for Committee 1)</span>
                 </Label>
                 <Input
                   id="portfolio_preference"
                   data-testid="input-portfolio"
+                  required
                   placeholder="e.g. India, USA, Photography (for International Press)"
                   value={form.portfolio_preference}
                   onChange={set("portfolio_preference")}
                   className={inputCls}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="portfolio_preference_alt" className="text-[#0B3D66]">
+                  Portfolio Preference 2 <span className="text-[#4A4E69] font-normal">(for Committee 1)</span>
+                </Label>
+                <Input
+                  id="portfolio_preference_alt"
+                  data-testid="input-portfolio-alt"
+                  required
+                  placeholder="Backup portfolio for Committee 1"
+                  value={form.portfolio_preference_alt}
+                  onChange={set("portfolio_preference_alt")}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="portfolio_preference_2" className="text-[#0B3D66]">
+                  Portfolio Preference{" "}
+                  <span className="text-[#4A4E69] font-normal">
+                    (for backup committee{form.committee_preference_2 ? "" : " — pick Committee 2 first"})
+                  </span>
+                </Label>
+                <Input
+                  id="portfolio_preference_2"
+                  data-testid="input-portfolio-2"
+                  required={!!form.committee_preference_2}
+                  disabled={!form.committee_preference_2}
+                  placeholder={form.committee_preference_2 ? "e.g. China, Brazil, Videography" : "Select Committee 2 to enable"}
+                  value={form.portfolio_preference_2}
+                  onChange={set("portfolio_preference_2")}
+                  className={`${inputCls} disabled:opacity-50`}
                 />
               </div>
               <div className="space-y-2">

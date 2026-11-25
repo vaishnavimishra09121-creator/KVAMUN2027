@@ -65,10 +65,14 @@ class RegistrationCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=120)
     email: EmailStr
     phone: str = Field(min_length=8, max_length=20)
+    guardian_name: str = Field(min_length=2, max_length=120)
+    guardian_phone: str = Field(min_length=8, max_length=20)
     institution: str = Field(min_length=2, max_length=200)
     committee_preference: str = Field(min_length=2, max_length=120)
     committee_preference_2: Optional[str] = Field(default=None, max_length=120)
-    portfolio_preference: Optional[str] = Field(default=None, max_length=120)
+    portfolio_preference: str = Field(min_length=2, max_length=120)
+    portfolio_preference_alt: str = Field(min_length=2, max_length=120)
+    portfolio_preference_2: Optional[str] = Field(default=None, max_length=120)
     discount_code: Optional[str] = Field(default=None, max_length=40)
 
 
@@ -79,10 +83,14 @@ class Registration(BaseModel):
     full_name: str
     email: str
     phone: str
+    guardian_name: str
+    guardian_phone: str
     institution: str
     committee_preference: str
     committee_preference_2: Optional[str] = None
-    portfolio_preference: Optional[str] = None
+    portfolio_preference: str
+    portfolio_preference_alt: str
+    portfolio_preference_2: Optional[str] = None
     discount_code: Optional[str] = None
     discount_applied: int = 0
     fee_due: int = BASE_FEE
@@ -118,6 +126,8 @@ async def validate_discount_code(code: str = Query(min_length=2, max_length=40))
 
 @api_router.post("/registrations", response_model=Registration)
 async def create_registration(input: RegistrationCreate):
+    if input.committee_preference_2 and not (input.portfolio_preference_2 or "").strip():
+        raise HTTPException(status_code=400, detail="Portfolio preference is required for your backup committee")
     discount = 0
     code = None
     if input.discount_code and input.discount_code.strip():

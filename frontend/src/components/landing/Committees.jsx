@@ -10,7 +10,7 @@ const committees = [
   {
     name: "UNGA: SOCHUM",
     agenda:
-      "Social, humanitarian & cultural issues — deliberation on linguistic, cultural and religious minorities with special emphasis on China's Unity Law.",
+      "Deliberation on linguistic, cultural and religious minorities with special emphasis on China's Unity Law.",
     icon: Users,
   },
   {
@@ -30,7 +30,7 @@ const committees = [
     icon: Trophy,
   },
   {
-    name: "CCC",
+    name: "Continuous Crisis Committee (CCC)",
     agenda: "Classified.",
     icon: Eye,
   },

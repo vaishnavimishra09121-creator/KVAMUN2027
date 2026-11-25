@@ -1,4 +1,5 @@
 import { MapPin, CalendarDays, MessageCircle } from "lucide-react";
+import { CONTACTS, waLink } from "./contacts";
 
 export const Footer = () => (
   <footer data-testid="footer" className="bg-[#0B3D66] py-14">
@@ -32,15 +33,27 @@ export const Footer = () => (
           >
             <MapPin className="h-4 w-4 text-[#5E9E22]" /> Kaanger Valley Academy, Raipur, Chhattisgarh
           </a>
-          <a
-            data-testid="footer-whatsapp-link"
-            href="https://wa.me/919179583102"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
-          >
-            <MessageCircle className="h-4 w-4 text-[#5E9E22]" /> +91 91795 83102
-          </a>
+          <div className="space-y-2 text-sm text-white/80">
+            <p className="text-xs uppercase tracking-widest text-[#A9E2F5]">WhatsApp Us</p>
+            {CONTACTS.map((c, i) =>
+              c.active ? (
+                <a
+                  key={i}
+                  data-testid={`footer-whatsapp-link-${i}`}
+                  href={waLink(c.wa)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#5E9E22]" /> {c.label}: {c.phone}
+                </a>
+              ) : (
+                <p key={i} data-testid={`footer-whatsapp-link-${i}`} className="flex items-center gap-2 text-white/40">
+                  <MessageCircle className="h-4 w-4 text-[#5E9E22]/50" /> {c.label}: {c.name}
+                </p>
+              )
+            )}
+          </div>
         </div>
       </div>
       <div className="mt-10 border-t border-white/10 pt-6 text-xs text-white/40">

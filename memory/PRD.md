@@ -23,6 +23,7 @@ Build a MUN registration landing page. Dates: 24th–25th April 2026. Committees
 - 2026-11-25: Why Attend section image replaced with user's delegate photo (_MG_7507.webp, public asset).
 - 2026-11-25: Committee renamed to "UNGA: SOCHUM" in Committees grid, registration dropdown, and Why Attend copy.
 - 2026-11-25: Registration form gained Committee Preference 2 (optional, excludes preference 1) and Portfolio Preference (optional free text); backend stores both fields.
+- 2026-11-25: Guardian's name + contact number (required); portfolio made required with 2 portfolio preferences for Committee 1 + 1 for backup committee 2; WhatsApp contact chooser with 3 slots (Secretariat +91 91795 83102 active, Contact 2/3 "To be announced" pending user); UNGA agenda trimmed; CCC renamed to "Continuous Crisis Committee (CCC)".
 
 ## Backlog
 - P0: Payment gateway (Razorpay/Stripe) once user provides keys — collect ₹ fee_due online

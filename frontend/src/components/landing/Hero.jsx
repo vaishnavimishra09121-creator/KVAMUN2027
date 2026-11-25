@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { CalendarDays, MapPin, ArrowRight, MessageCircle } from "lucide-react";
+import { CalendarDays, MapPin, ArrowRight } from "lucide-react";
+import { ContactMenu } from "./ContactMenu";
+import { DEFAULT_WA_TEXT } from "./contacts";
 
 const EVENT_DATE = new Date("2027-04-24T09:00:00+05:30");
 
@@ -82,15 +84,7 @@ export const Hero = ({ onRegister }) => {
             >
               Register Now <ArrowRight className="h-4 w-4" />
             </button>
-            <a
-              data-testid="hero-whatsapp-btn"
-              href="https://wa.me/919179583102?text=Hello!%20I%20am%20interested%20in%20registering%20for%20Kaanger%20Valley%20MUN%202027."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-8 py-4 text-white font-semibold transition-all duration-300 hover:bg-white/10 hover:scale-105"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp Us
-            </a>
+            <ContactMenu text={DEFAULT_WA_TEXT} />
           </div>
           <div className="mt-14 inline-flex items-center gap-6 sm:gap-8 rounded-2xl bg-white/10 backdrop-blur-md px-8 py-5 border border-white/15">
             {cd.live ? (
