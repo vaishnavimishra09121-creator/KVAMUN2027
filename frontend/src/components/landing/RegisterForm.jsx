@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/select";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
-const BASE_FEE = 1199;
 
 const committees = [
   "UN Trade And Development",
@@ -28,7 +27,8 @@ const committees = [
 const inputCls =
   "bg-white border-[#E5E5E5] text-[#0B3D66] placeholder:text-[#4A4E69]/50 focus-visible:ring-[#5E9E22] h-12";
 
-export const RegisterForm = () => {
+export const RegisterForm = ({ kva = false }) => {
+  const BASE_FEE = kva ? 799 : 1199;
   const formRef = useRef(null);
   const [form, setForm] = useState({
     full_name: "",
@@ -59,7 +59,7 @@ export const RegisterForm = () => {
       setChecking(true);
       try {
         const { data } = await axios.get(`${API}/discount-codes/validate`, {
-          params: { code },
+          params: { code, kva },
         });
         setDiscount(data);
       } catch {
@@ -69,7 +69,7 @@ export const RegisterForm = () => {
       }
     }, 400);
     return () => clearTimeout(t);
-  }, [form.discount_code]);
+  }, [form.discount_code, kva]);
 
   const feeDue = discount?.valid ? discount.fee_due : BASE_FEE;
 
@@ -97,6 +97,7 @@ export const RegisterForm = () => {
     try {
       const { data } = await axios.post(`${API}/registrations`, {
         ...form,
+        is_kva: kva,
         committee_preference_2: form.committee_preference_2 || null,
         portfolio_preference: form.portfolio_preference.trim(),
         portfolio_preference_alt: form.portfolio_preference_alt.trim(),
@@ -116,11 +117,16 @@ export const RegisterForm = () => {
     <section id="register" data-testid="register-section" className="py-20 md:py-32 bg-[#F4F9F9]">
       <div className="max-w-4xl mx-auto px-6 md:px-12" ref={formRef}>
         <p className="text-sm tracking-[0.3em] uppercase text-[#5E9E22] font-semibold mb-4">
-          Delegate Registration
+          {kva ? "KVA Student Registration" : "Delegate Registration"}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3D66] tracking-tight">
-          Reserve your seat at the table
+          {kva ? "Kaanger Valley Academy students" : "Reserve your seat at the table"}
         </h2>
+        {kva && (
+          <p className="mt-3 text-[#4A4E69] text-sm sm:text-base">
+            Special early bird fee for KVA students: <strong className="text-[#0B3D66]">&#8377;799</strong>
+          </p>
+        )}
 
         {done ? (
           <div
@@ -349,7 +355,9 @@ export const RegisterForm = () => {
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-lg bg-[#F4F9F9] border border-[#E5E5E5] px-6 py-5">
               <div>
-                <p className="text-xs uppercase tracking-widest text-[#4A4E69]">Early bird fee</p>
+                <p className="text-xs uppercase tracking-widest text-[#4A4E69]">
+                  {kva ? "KVA student fee" : "Early bird fee"}
+                </p>
                 <p data-testid="fee-summary" className="font-display text-3xl font-bold text-[#0B3D66]">
                   &#8377;{feeDue}
                   {discount?.valid && (

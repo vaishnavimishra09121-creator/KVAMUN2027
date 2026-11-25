@@ -117,8 +117,8 @@ export default function Admin() {
             onClick={() =>
               downloadCsv(
                 "kvmun-delegates.csv",
-                ["Timestamp","Name","Email","Phone","Guardian","Guardian Phone","Class & School","Committee 1","Portfolio 1","Portfolio 2","Committee 2","Portfolio Backup","Code","Fee Due","Payment"],
-                (delegates || []).map((r) => [r.created_at, r.full_name, r.email, r.phone, r.guardian_name, r.guardian_phone, r.institution, r.committee_preference, r.portfolio_preference, r.portfolio_preference_alt, r.committee_preference_2, r.portfolio_preference_2, r.discount_code, r.fee_due, r.payment_status])
+                ["Timestamp","Type","Name","Email","Phone","Guardian","Guardian Phone","Class & School","Committee 1","Portfolio 1","Portfolio 2","Committee 2","Portfolio Backup","Code","Fee Due","Payment"],
+                (delegates || []).map((r) => [r.created_at, r.is_kva ? "KVA" : "External", r.full_name, r.email, r.phone, r.guardian_name, r.guardian_phone, r.institution, r.committee_preference, r.portfolio_preference, r.portfolio_preference_alt, r.committee_preference_2, r.portfolio_preference_2, r.discount_code, r.fee_due, r.payment_status])
               )
             }
             className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1D9BD8] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#1283BC]"
@@ -129,7 +129,7 @@ export default function Admin() {
             <table className="w-full" data-testid="delegates-table">
               <thead className="border-b border-[#E5E5E5] bg-[#F4F9F9]">
                 <tr>
-                  <th className={th}>When</th><th className={th}>Name</th><th className={th}>Email</th>
+                  <th className={th}>When</th><th className={th}>Type</th><th className={th}>Name</th><th className={th}>Email</th>
                   <th className={th}>Phone</th><th className={th}>Guardian</th><th className={th}>Guardian Phone</th>
                   <th className={th}>Class &amp; School</th><th className={th}>Committee 1</th>
                   <th className={th}>Portfolio 1</th><th className={th}>Portfolio 2</th>
@@ -139,11 +139,18 @@ export default function Admin() {
               </thead>
               <tbody>
                 {delegates?.length === 0 && (
-                  <tr><td className={`${td} text-[#4A4E69]`} colSpan={14}>No registrations yet.</td></tr>
+                  <tr><td className={`${td} text-[#4A4E69]`} colSpan={15}>No registrations yet.</td></tr>
                 )}
                 {delegates?.map((r) => (
                   <tr key={r.id} className="border-b border-[#E5E5E5]/60 last:border-0">
                     <td className={td}>{fmt(r.created_at)}</td>
+                    <td className={td}>
+                      {r.is_kva ? (
+                        <span className="rounded-full bg-[#5E9E22]/10 text-[#5E9E22] px-2 py-0.5 text-xs font-semibold">KVA</span>
+                      ) : (
+                        <span className="rounded-full bg-[#1D9BD8]/10 text-[#1D9BD8] px-2 py-0.5 text-xs font-semibold">External</span>
+                      )}
+                    </td>
                     <td className={`${td} font-medium`}>{r.full_name}</td>
                     <td className={td}>{r.email}</td>
                     <td className={td}>{r.phone}</td>

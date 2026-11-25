@@ -24,6 +24,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 BASE_FEE = 1199
+KVA_FEE = 799
 
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "")
 
@@ -104,6 +105,7 @@ class RegistrationCreate(BaseModel):
     portfolio_preference: str = Field(min_length=2, max_length=120)
     portfolio_preference_alt: str = Field(min_length=2, max_length=120)
     portfolio_preference_2: Optional[str] = Field(default=None, max_length=120)
+    is_kva: bool = False
     discount_code: Optional[str] = Field(default=None, max_length=40)
 
 
@@ -122,6 +124,7 @@ class Registration(BaseModel):
     portfolio_preference: str
     portfolio_preference_alt: str
     portfolio_preference_2: Optional[str] = None
+    is_kva: bool = False
     discount_code: Optional[str] = None
     discount_applied: int = 0
     fee_due: int = BASE_FEE
@@ -136,17 +139,18 @@ async def root():
 
 @api_router.get("/fee")
 async def get_fee():
-    return {"base_fee": BASE_FEE, "currency": "INR", "label": "Early Bird"}
+    return {"base_fee": BASE_FEE, "kva_fee": KVA_FEE, "currency": "INR", "label": "Early Bird"}
 
 
 @api_router.get("/discount-codes/validate")
-async def validate_discount_code(code: str = Query(min_length=2, max_length=40)):
+async def validate_discount_code(code: str = Query(min_length=2, max_length=40), kva: bool = False):
+    base = KVA_FEE if kva else BASE_FEE
     doc = await db.discount_codes.find_one(
         {"code": code.strip().upper()}, {"_id": 0}
     )
     if not doc:
-        return {"valid": False, "discount_amount": 0, "fee_due": BASE_FEE}
-    fee_due = max(0, BASE_FEE - int(doc["discount_amount"]))
+        return {"valid": False, "discount_amount": 0, "fee_due": base}
+    fee_due = max(0, base - int(doc["discount_amount"]))
     return {
         "valid": True,
         "discount_amount": int(doc["discount_amount"]),
@@ -172,7 +176,7 @@ async def create_registration(input: RegistrationCreate):
         **input.model_dump(exclude={"discount_code"}),
         discount_code=code,
         discount_applied=discount,
-        fee_due=max(0, BASE_FEE - discount),
+        fee_due=max(0, (KVA_FEE if input.is_kva else BASE_FEE) - discount),
     )
     doc = reg.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()

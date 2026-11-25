@@ -13,6 +13,7 @@ import { FAQ } from "@/components/landing/FAQ";
 import { Footer } from "@/components/landing/Footer";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
 import Admin from "@/pages/Admin";
+import KvaRegister from "@/pages/KvaRegister";
 
 function Landing() {
   const scrollToRegister = useCallback(() => {
@@ -41,6 +42,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/kva" element={<KvaRegister />} />
       </Routes>
       <Toaster position="top-center" richColors />
     </BrowserRouter>
