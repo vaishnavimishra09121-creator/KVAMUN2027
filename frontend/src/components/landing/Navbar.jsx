@@ -19,9 +19,9 @@ export const Navbar = ({ onRegister }) => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
         <a href="#home" data-testid="nav-logo" className="flex items-center gap-3">
           <img
-            src="https://customer-assets-0z36b82j.emergentagent.net/job_model-un-3--8bjbx6f6/artifacts/e86b3893565fe335_KVA_Logo_.webp"
-            alt="Kaanger Valley Academy logo"
-            className="h-11 w-auto rounded-md"
+            src="https://customer-assets-0z36b82j.emergentagent.net/job_model-un-3--8bjbx6f6/artifacts/abd4a92a866246a6_WhatsApp%20Image%202026-11-25%20at%2020.06.27.jpeg"
+            alt="KVAMUN crest"
+            className="h-11 w-11 rounded-full object-cover ring-2 ring-[#5E9E22]/30"
           />
           <span className="font-display font-bold text-[#0B3D66] text-lg leading-tight">
             KVMUN <span className="text-[#5E9E22]">2027</span>

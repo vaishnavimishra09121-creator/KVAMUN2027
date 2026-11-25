@@ -46,6 +46,12 @@ export const Hero = ({ onRegister }) => {
       <div className="absolute inset-0 bg-gradient-to-r from-[#0B3D66]/90 via-[#0B3D66]/70 to-[#1D9BD8]/50" />
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-28 w-full">
         <div className="max-w-3xl">
+          <img
+            src="https://customer-assets-0z36b82j.emergentagent.net/job_model-un-3--8bjbx6f6/artifacts/abd4a92a866246a6_WhatsApp%20Image%202026-11-25%20at%2020.06.27.jpeg"
+            alt="KVAMUN crest"
+            data-testid="hero-crest"
+            className="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover ring-2 ring-white/40 shadow-xl mb-8"
+          />
           <p className="text-sm tracking-[0.3em] uppercase text-[#A9E2F5] mb-6 font-medium">
             Raipur &bull; Chhattisgarh
           </p>

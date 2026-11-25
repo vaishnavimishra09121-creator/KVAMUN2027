@@ -1,106 +1,181 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
-import { useSearchParams } from "react-router-dom";
-import { Sheet, Link2, Unlink, Loader2 } from "lucide-react";
+import { Lock, Loader2, RefreshCw, Users, Megaphone } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+const th = "px-4 py-2 text-left text-xs uppercase tracking-widest text-[#4A4E69] whitespace-nowrap";
+const td = "px-4 py-3 text-sm text-[#0B3D66] whitespace-nowrap";
+
+const fmt = (iso) =>
+  iso ? new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+
 export default function Admin() {
-  const [status, setStatus] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [params] = useSearchParams();
-  const justConnected = params.get("connected") === "1";
+  const [key, setKey] = useState(sessionStorage.getItem("admin_key") || "");
+  const [authed, setAuthed] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [delegates, setDelegates] = useState(null);
+  const [ambassadors, setAmbassadors] = useState(null);
 
-  const load = async () => {
+  const load = async (k) => {
+    setLoading(true);
+    setError("");
     try {
-      const { data } = await axios.get(`${API}/sheets/status`);
-      setStatus(data);
+      const headers = { "x-admin-key": k };
+      const [regs, cas] = await Promise.all([
+        axios.get(`${API}/registrations`, { headers, params: { limit: 200 } }),
+        axios.get(`${API}/campus-ambassadors`, { headers, params: { limit: 200 } }),
+      ]);
+      setDelegates(regs.data);
+      setAmbassadors(cas.data);
+      setAuthed(true);
+      sessionStorage.setItem("admin_key", k);
     } catch {
-      setStatus({ configured: false, connected: false });
-    }
-  };
-
-  useEffect(() => {
-    load();
-  }, []);
-
-  const disconnect = async () => {
-    setBusy(true);
-    try {
-      await axios.delete(`${API}/sheets/connection`);
-      await load();
+      setError("Wrong admin key");
+      sessionStorage.removeItem("admin_key");
     } finally {
-      setBusy(false);
+      setLoading(false);
     }
   };
+
+  if (!authed) {
+    return (
+      <div className="min-h-screen bg-[#F4F9F9] flex items-center justify-center px-6">
+        <form
+          data-testid="admin-login-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            load(key);
+          }}
+          className="w-full max-w-sm rounded-lg bg-white border border-[#E5E5E5] p-10 shadow-[0_4px_20px_rgba(29,155,216,0.08)] text-center"
+        >
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-[#5E9E22]/10 text-[#5E9E22]">
+            <Lock className="h-5 w-5" />
+          </span>
+          <h1 className="mt-4 font-display text-2xl font-bold text-[#0B3D66]">Admin Access</h1>
+          <p className="mt-2 text-sm text-[#4A4E69]">Enter the admin key to view all responses.</p>
+          <Input
+            data-testid="admin-key-input"
+            type="password"
+            placeholder="Admin key"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+            className="mt-6 bg-white border-[#E5E5E5] text-[#0B3D66] h-12"
+          />
+          {error && (
+            <p data-testid="admin-key-error" className="mt-3 text-sm text-red-500">{error}</p>
+          )}
+          <button
+            type="submit"
+            data-testid="admin-login-btn"
+            disabled={loading || !key}
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#5E9E22] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#4E861C] disabled:opacity-60"
+          >
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "View Responses"}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-[#F4F9F9] flex items-center justify-center px-6">
-      <div
-        data-testid="admin-panel"
-        className="w-full max-w-lg rounded-lg bg-white border border-[#E5E5E5] p-10 shadow-[0_4px_20px_rgba(29,155,216,0.08)]"
-      >
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#5E9E22]/10 text-[#5E9E22]">
-            <Sheet className="h-5 w-5" />
-          </span>
-          <div>
-            <h1 className="font-display text-2xl font-bold text-[#0B3D66]">Admin — Google Sheets</h1>
-            <p className="text-sm text-[#4A4E69]">KVMUN 2027 responses sync</p>
-          </div>
+    <div className="min-h-screen bg-[#F4F9F9] py-14 px-6">
+      <div className="max-w-7xl mx-auto" data-testid="admin-dashboard">
+        <div className="flex items-center justify-between">
+          <h1 className="font-display text-3xl font-bold text-[#0B3D66]">KVMUN 2027 — Responses</h1>
+          <button
+            data-testid="admin-refresh-btn"
+            onClick={() => load(key)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B3D66] hover:border-[#5E9E22] transition-colors"
+          >
+            <RefreshCw className="h-4 w-4" /> Refresh
+          </button>
         </div>
 
-        {justConnected && (
-          <p data-testid="admin-connected-banner" className="mt-6 rounded-lg bg-[#5E9E22]/10 border border-[#5E9E22]/30 px-4 py-3 text-sm text-[#0B3D66]">
-            Google Sheet connected. Every new delegate and ambassador response will sync automatically.
-          </p>
-        )}
+        <section className="mt-10">
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[#0B3D66]">
+            <Users className="h-5 w-5 text-[#1D9BD8]" /> Delegate Registrations
+            <span data-testid="delegate-count" className="text-sm font-body font-medium text-[#4A4E69]">
+              ({delegates?.length ?? 0})
+            </span>
+          </h2>
+          <div className="mt-4 overflow-x-auto rounded-lg bg-white border border-[#E5E5E5]">
+            <table className="w-full" data-testid="delegates-table">
+              <thead className="border-b border-[#E5E5E5] bg-[#F4F9F9]">
+                <tr>
+                  <th className={th}>When</th><th className={th}>Name</th><th className={th}>Email</th>
+                  <th className={th}>Phone</th><th className={th}>Guardian</th><th className={th}>Guardian Phone</th>
+                  <th className={th}>Class &amp; School</th><th className={th}>Committee 1</th>
+                  <th className={th}>Portfolio 1</th><th className={th}>Portfolio 2</th>
+                  <th className={th}>Committee 2</th><th className={th}>Portfolio (Backup)</th>
+                  <th className={th}>Code</th><th className={th}>Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                {delegates?.length === 0 && (
+                  <tr><td className={`${td} text-[#4A4E69]`} colSpan={14}>No registrations yet.</td></tr>
+                )}
+                {delegates?.map((r) => (
+                  <tr key={r.id} className="border-b border-[#E5E5E5]/60 last:border-0">
+                    <td className={td}>{fmt(r.created_at)}</td>
+                    <td className={`${td} font-medium`}>{r.full_name}</td>
+                    <td className={td}>{r.email}</td>
+                    <td className={td}>{r.phone}</td>
+                    <td className={td}>{r.guardian_name}</td>
+                    <td className={td}>{r.guardian_phone}</td>
+                    <td className={td}>{r.institution}</td>
+                    <td className={td}>{r.committee_preference}</td>
+                    <td className={td}>{r.portfolio_preference}</td>
+                    <td className={td}>{r.portfolio_preference_alt}</td>
+                    <td className={td}>{r.committee_preference_2 || "—"}</td>
+                    <td className={td}>{r.portfolio_preference_2 || "—"}</td>
+                    <td className={td}>{r.discount_code || "—"}</td>
+                    <td className={`${td} font-semibold`}>₹{r.fee_due}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-        {!status ? (
-          <p className="mt-8 text-sm text-[#4A4E69]">Loading…</p>
-        ) : !status.configured ? (
-          <p data-testid="admin-not-configured" className="mt-8 text-sm text-[#4A4E69]">
-            Google Sheets is not configured yet. The site owner needs to add Google credentials first.
-          </p>
-        ) : status.connected ? (
-          <div className="mt-8 space-y-4">
-            <p data-testid="admin-connected-status" className="text-sm text-[#0B3D66]">
-              Connected as <strong>{status.connected_email}</strong>. Only this Google account can see the sheet.
-            </p>
-            <a
-              data-testid="admin-open-sheet"
-              href={status.sheet_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1D9BD8] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#1283BC]"
-            >
-              Open the Sheet
-            </a>
-            <button
-              data-testid="admin-disconnect-btn"
-              onClick={disconnect}
-              disabled={busy}
-              className="ml-3 inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] px-6 py-3 text-sm font-semibold text-[#4A4E69] transition-all duration-300 hover:border-red-300 hover:text-red-500"
-            >
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlink className="h-4 w-4" />}
-              Disconnect
-            </button>
+        <section className="mt-12">
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[#0B3D66]">
+            <Megaphone className="h-5 w-5 text-[#5E9E22]" /> Campus Ambassador Applications
+            <span data-testid="ca-count" className="text-sm font-body font-medium text-[#4A4E69]">
+              ({ambassadors?.length ?? 0})
+            </span>
+          </h2>
+          <div className="mt-4 overflow-x-auto rounded-lg bg-white border border-[#E5E5E5]">
+            <table className="w-full" data-testid="ambassadors-table">
+              <thead className="border-b border-[#E5E5E5] bg-[#F4F9F9]">
+                <tr>
+                  <th className={th}>When</th><th className={th}>Name</th><th className={th}>Grade</th>
+                  <th className={th}>School</th><th className={th}>Contact</th><th className={th}>Email</th>
+                  <th className={th}>Experience</th><th className={th}>Why Join</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ambassadors?.length === 0 && (
+                  <tr><td className={`${td} text-[#4A4E69]`} colSpan={8}>No applications yet.</td></tr>
+                )}
+                {ambassadors?.map((c) => (
+                  <tr key={c.id} className="border-b border-[#E5E5E5]/60 last:border-0 align-top">
+                    <td className={td}>{fmt(c.created_at)}</td>
+                    <td className={`${td} font-medium`}>{c.full_name}</td>
+                    <td className={td}>{c.grade}</td>
+                    <td className={td}>{c.school}</td>
+                    <td className={td}>{c.phone}</td>
+                    <td className={td}>{c.email}</td>
+                    <td className={`${td} whitespace-normal max-w-xs`}>{c.experience}</td>
+                    <td className={`${td} whitespace-normal max-w-xs`}>{c.why_join}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ) : (
-          <div className="mt-8">
-            <p className="text-sm text-[#4A4E69] mb-4">
-              Connect your Google account once. A private sheet named "KVMUN 2027 — Registrations" will be created
-              in your Drive — only you can see it — and every form response will sync there.
-            </p>
-            <a
-              data-testid="admin-connect-btn"
-              href={`${API}/oauth/sheets/login`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#5E9E22] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#4E861C]"
-            >
-              <Link2 className="h-4 w-4" /> Connect Google Sheets
-            </a>
-          </div>
-        )}
+        </section>
       </div>
     </div>
   );
