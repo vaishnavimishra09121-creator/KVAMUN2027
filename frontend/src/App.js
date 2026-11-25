@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import "@/App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
@@ -11,8 +12,9 @@ import { CampusAmbassador } from "@/components/landing/CampusAmbassador";
 import { FAQ } from "@/components/landing/FAQ";
 import { Footer } from "@/components/landing/Footer";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
+import Admin from "@/pages/Admin";
 
-function App() {
+function Landing() {
   const scrollToRegister = useCallback(() => {
     document.getElementById("register")?.scrollIntoView({ behavior: "smooth" });
   }, []);
@@ -29,8 +31,19 @@ function App() {
       <FAQ />
       <Footer />
       <WhatsAppFloat />
-      <Toaster position="top-center" richColors />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+      <Toaster position="top-center" richColors />
+    </BrowserRouter>
   );
 }
 

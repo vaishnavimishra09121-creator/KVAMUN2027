@@ -11,7 +11,14 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
+import warnings
+from datetime import datetime, timezone, timedelta
+
+from google_auth_oauthlib.flow import Flow
+from googleapiclient.discovery import build as gbuild
+from google.auth.transport.requests import Request as GoogleRequest
+from google.oauth2.credentials import Credentials
+from fastapi.responses import RedirectResponse
 
 
 ROOT_DIR = Path(__file__).parent
@@ -23,6 +30,23 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 BASE_FEE = 1199
+
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
+GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
+SHEETS_REDIRECT_URI = os.environ.get("SHEETS_REDIRECT_URI", "")
+SHEETS_SCOPES = [
+    "https://www.googleapis.com/auth/spreadsheets",
+    "openid",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/userinfo.profile",
+]
+
+DELEGATE_HEADERS = [
+    "Timestamp", "Name", "Email", "Phone", "Guardian Name", "Guardian Phone",
+    "Class & School", "Committee 1", "Portfolio 1 (C1)", "Portfolio 2 (C1)",
+    "Committee 2 (Backup)", "Portfolio (Backup)", "Discount Code", "Fee Due (INR)", "Payment Status",
+]
+CA_HEADERS = ["Timestamp", "Name", "Grade", "School", "Contact Number", "Email", "Previous Experience", "Why Join"]
 
 INDEXES: dict[str, list[IndexModel]] = {
     "registrations": [
@@ -174,6 +198,12 @@ async def create_registration(input: RegistrationCreate):
     doc = reg.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()
     await db.registrations.insert_one(doc)
+    await _sheets_append("Delegates", [
+        doc["created_at"], reg.full_name, reg.email, reg.phone, reg.guardian_name, reg.guardian_phone,
+        reg.institution, reg.committee_preference, reg.portfolio_preference, reg.portfolio_preference_alt,
+        reg.committee_preference_2 or "", reg.portfolio_preference_2 or "",
+        reg.discount_code or "", reg.fee_due, reg.payment_status,
+    ])
     return reg
 
 
@@ -186,12 +216,176 @@ async def list_registrations(limit: int = Query(50, ge=1, le=200)):
     return regs
 
 
+# ---------------- Google Sheets sync (admin-only) ----------------
+
+def _flow():
+    return Flow.from_client_config(
+        {
+            "web": {
+                "client_id": GOOGLE_CLIENT_ID,
+                "client_secret": GOOGLE_CLIENT_SECRET,
+                "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+                "token_uri": "https://oauth2.googleapis.com/token",
+            }
+        },
+        scopes=SHEETS_SCOPES,
+        redirect_uri=SHEETS_REDIRECT_URI,
+    )
+
+
+@api_router.get("/sheets/status")
+async def sheets_status():
+    tok = await db.google_tokens.find_one({"_id": "sheets"}, {"_id": 0})
+    if not tok:
+        return {"configured": bool(GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET), "connected": False}
+    return {
+        "configured": True,
+        "connected": True,
+        "sheet_url": tok.get("sheet_url"),
+        "connected_email": tok.get("email"),
+    }
+
+
+@api_router.get("/oauth/sheets/login")
+async def sheets_login():
+    if not (GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET and SHEETS_REDIRECT_URI):
+        raise HTTPException(status_code=503, detail="Google Sheets is not configured yet")
+    if await db.google_tokens.find_one({"_id": "sheets"}):
+        raise HTTPException(status_code=400, detail="A Google Sheet is already connected. Disconnect it first.")
+    flow = _flow()
+    url, state = flow.authorization_url(access_type="offline", prompt="consent")
+    await db.oauth_states.insert_one(
+        {"state": state, "expires_at": (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()}
+    )
+    return RedirectResponse(url)
+
+
+@api_router.get("/oauth/sheets/callback")
+async def sheets_callback(code: str, state: str):
+    saved = await db.oauth_states.find_one({"state": state})
+    if not saved:
+        raise HTTPException(status_code=400, detail="Invalid or expired state")
+    await db.oauth_states.delete_one({"state": state})
+
+    flow = _flow()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        flow.fetch_token(code=code)
+    creds = flow.credentials
+
+    required = {"https://www.googleapis.com/auth/spreadsheets"}
+    granted = set(creds.scopes or [])
+    if not required.issubset(granted):
+        raise HTTPException(status_code=400, detail="Missing required Google Sheets permission")
+
+    def _create_sheet():
+        service = gbuild("sheets", "v4", credentials=creds)
+        sheet = service.spreadsheets().create(
+            body={
+                "properties": {"title": "KVMUN 2027 — Registrations"},
+                "sheets": [{"properties": {"title": "Delegates"}}, {"properties": {"title": "Campus Ambassadors"}}],
+            },
+            fields="spreadsheetId,spreadsheetUrl",
+        ).execute()
+        service.spreadsheets().values().update(
+            spreadsheetId=sheet["spreadsheetId"], range="Delegates!A1",
+            valueInputOption="RAW", body={"values": [DELEGATE_HEADERS]},
+        ).execute()
+        service.spreadsheets().values().update(
+            spreadsheetId=sheet["spreadsheetId"], range="Campus Ambassadors!A1",
+            valueInputOption="RAW", body={"values": [CA_HEADERS]},
+        ).execute()
+        return sheet
+
+    def _get_email():
+        oauth2 = gbuild("oauth2", "v2", credentials=creds)
+        return oauth2.userinfo().get().execute().get("email", "")
+
+    sheet = await asyncio.to_thread(_create_sheet)
+    email = await asyncio.to_thread(_get_email)
+
+    await db.google_tokens.update_one(
+        {"_id": "sheets"},
+        {
+            "$set": {
+                "access_token": creds.token,
+                "refresh_token": creds.refresh_token,
+                "token_uri": creds.token_uri,
+                "expires_at": creds.expiry.isoformat() if creds.expiry else None,
+                "spreadsheet_id": sheet["spreadsheetId"],
+                "sheet_url": sheet["spreadsheetUrl"],
+                "email": email,
+            }
+        },
+        upsert=True,
+    )
+    return RedirectResponse("/admin?connected=1")
+
+
+@api_router.delete("/sheets/connection")
+async def sheets_disconnect():
+    tok = await db.google_tokens.find_one({"_id": "sheets"})
+    if not tok:
+        return {"disconnected": False}
+    def _revoke():
+        creds = Credentials(
+            token=tok["access_token"], refresh_token=tok.get("refresh_token"),
+            token_uri=tok["token_uri"], client_id=GOOGLE_CLIENT_ID, client_secret=GOOGLE_CLIENT_SECRET,
+        )
+        creds.revoke(GoogleRequest())
+    try:
+        await asyncio.to_thread(_revoke)
+    except Exception as exc:
+        logger.warning("token revoke failed: %s", exc)
+    await db.google_tokens.delete_one({"_id": "sheets"})
+    return {"disconnected": True}
+
+
+async def _sheets_append(tab: str, row: list) -> None:
+    """Append one row to the connected sheet; never blocks or breaks a form submission."""
+    try:
+        tok = await db.google_tokens.find_one({"_id": "sheets"})
+        if not tok:
+            return
+        creds = Credentials(
+            token=tok["access_token"], refresh_token=tok.get("refresh_token"),
+            token_uri=tok["token_uri"], client_id=GOOGLE_CLIENT_ID, client_secret=GOOGLE_CLIENT_SECRET,
+        )
+        expires = tok.get("expires_at")
+        if expires:
+            expires = datetime.fromisoformat(expires)
+            if expires.tzinfo is None:
+                expires = expires.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) >= expires and creds.refresh_token:
+                def _refresh():
+                    creds.refresh(GoogleRequest())
+                    return creds.token, creds.expiry
+                new_token, new_expiry = await asyncio.to_thread(_refresh)
+                await db.google_tokens.update_one(
+                    {"_id": "sheets"},
+                    {"$set": {"access_token": new_token, "expires_at": new_expiry.isoformat() if new_expiry else None}},
+                )
+
+        def _append():
+            service = gbuild("sheets", "v4", credentials=creds)
+            service.spreadsheets().values().append(
+                spreadsheetId=tok["spreadsheet_id"], range=f"{tab}!A1",
+                valueInputOption="RAW", insertDataOption="INSERT_ROWS", body={"values": [row]},
+            ).execute()
+        await asyncio.to_thread(_append)
+    except Exception as exc:
+        logger.error("sheets append failed (%s): %s", tab, exc)
+
+
 @api_router.post("/campus-ambassadors", response_model=CampusAmbassador)
 async def create_campus_ambassador(input: CampusAmbassadorCreate):
     ca = CampusAmbassador(**input.model_dump())
     doc = ca.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()
     await db.campus_ambassadors.insert_one(doc)
+    await _sheets_append("Campus Ambassadors", [
+        doc["created_at"], ca.full_name, ca.grade, ca.school, ca.phone, ca.email, ca.experience, ca.why_join,
+    ])
     return ca
 
 

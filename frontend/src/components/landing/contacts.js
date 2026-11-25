@@ -1,6 +1,6 @@
 export const CONTACTS = [
   {
-    label: "Secretariat",
+    label: "Primary Contact",
     name: "Vaishnavi Mishra",
     phone: "+91 91795 83102",
     wa: "919179583102",
