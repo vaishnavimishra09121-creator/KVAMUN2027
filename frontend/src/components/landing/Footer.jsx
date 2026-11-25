@@ -1,4 +1,4 @@
-import { MapPin, CalendarDays, MessageCircle, Mail } from "lucide-react";
+import { MapPin, CalendarDays, MessageCircle, Mail, Instagram } from "lucide-react";
 import { CONTACTS, waLink } from "./contacts";
 
 export const Footer = () => (
@@ -59,6 +59,15 @@ export const Footer = () => (
               className="flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
             >
               <Mail className="h-4 w-4 text-[#5E9E22]" /> kvamun2.0@gmail.com
+            </a>
+            <a
+              data-testid="footer-instagram-link"
+              href="https://www.instagram.com/kva.mun"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
+            >
+              <Instagram className="h-4 w-4 text-[#5E9E22]" /> Follow our page — @kva.mun
             </a>
           </div>
         </div>
