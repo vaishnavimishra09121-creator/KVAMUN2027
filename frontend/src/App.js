@@ -7,6 +7,7 @@ import { Committees } from "@/components/landing/Committees";
 import { WhyAttend } from "@/components/landing/WhyAttend";
 import { Fees } from "@/components/landing/Fees";
 import { RegisterForm } from "@/components/landing/RegisterForm";
+import { CampusAmbassador } from "@/components/landing/CampusAmbassador";
 import { FAQ } from "@/components/landing/FAQ";
 import { Footer } from "@/components/landing/Footer";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
@@ -24,6 +25,7 @@ function App() {
       <WhyAttend />
       <Fees onRegister={scrollToRegister} />
       <RegisterForm />
+      <CampusAmbassador />
       <FAQ />
       <Footer />
       <WhatsAppFloat />

@@ -30,6 +30,10 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("email", ASCENDING)], name="email"),
         IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
     ],
+    "campus_ambassadors": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
+    ],
     "discount_codes": [
         IndexModel([("code", ASCENDING)], name="code", unique=True),
     ],
@@ -55,6 +59,30 @@ async def seed_discount_codes() -> None:
         await db.discount_codes.update_one(
             {"code": s["code"]}, {"$setOnInsert": s}, upsert=True
         )
+
+
+class CampusAmbassadorCreate(BaseModel):
+    full_name: str = Field(min_length=2, max_length=120)
+    grade: str = Field(min_length=1, max_length=40)
+    school: str = Field(min_length=2, max_length=200)
+    phone: str = Field(min_length=8, max_length=20)
+    email: EmailStr
+    experience: Optional[str] = Field(default=None, max_length=1000)
+    why_join: str = Field(min_length=2, max_length=1000)
+
+
+class CampusAmbassador(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    full_name: str
+    grade: str
+    school: str
+    phone: str
+    email: str
+    experience: Optional[str] = None
+    why_join: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 app = FastAPI()
@@ -156,6 +184,24 @@ async def list_registrations(limit: int = Query(50, ge=1, le=200)):
         if isinstance(r.get("created_at"), str):
             r["created_at"] = datetime.fromisoformat(r["created_at"])
     return regs
+
+
+@api_router.post("/campus-ambassadors", response_model=CampusAmbassador)
+async def create_campus_ambassador(input: CampusAmbassadorCreate):
+    ca = CampusAmbassador(**input.model_dump())
+    doc = ca.model_dump()
+    doc["created_at"] = doc["created_at"].isoformat()
+    await db.campus_ambassadors.insert_one(doc)
+    return ca
+
+
+@api_router.get("/campus-ambassadors", response_model=List[CampusAmbassador])
+async def list_campus_ambassadors(limit: int = Query(50, ge=1, le=200)):
+    cas = await db.campus_ambassadors.find({}, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(limit)
+    for c in cas:
+        if isinstance(c.get("created_at"), str):
+            c["created_at"] = datetime.fromisoformat(c["created_at"])
+    return cas
 
 
 app.include_router(api_router)

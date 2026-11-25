@@ -1,21 +1,21 @@
 export const CONTACTS = [
   {
     label: "Secretariat",
-    name: "Primary Contact",
+    name: "Vaishnavi Mishra",
     phone: "+91 91795 83102",
     wa: "919179583102",
     active: true,
   },
   {
-    label: "Contact 2",
-    name: "To be announced",
+    label: "Anushka Dahake",
+    name: "Number to be announced",
     phone: "",
     wa: "",
     active: false,
   },
   {
-    label: "Contact 3",
-    name: "To be announced",
+    label: "Diksha Sehrawat",
+    name: "Number to be announced",
     phone: "",
     wa: "",
     active: false,

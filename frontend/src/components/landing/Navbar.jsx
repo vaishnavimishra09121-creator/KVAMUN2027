@@ -5,6 +5,7 @@ const links = [
   { href: "#committees", label: "Committees" },
   { href: "#why", label: "Why Attend" },
   { href: "#fees", label: "Fees" },
+  { href: "#ambassador", label: "Ambassador" },
   { href: "#faq", label: "FAQ" },
 ];
 

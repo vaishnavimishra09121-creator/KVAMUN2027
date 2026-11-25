@@ -45,11 +45,11 @@ export const Footer = () => (
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 hover:text-[#A9E2F5] transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#5E9E22]" /> {c.label}: {c.phone}
+                  <MessageCircle className="h-4 w-4 text-[#5E9E22]" /> {c.name} ({c.label}): {c.phone}
                 </a>
               ) : (
                 <p key={i} data-testid={`footer-whatsapp-link-${i}`} className="flex items-center gap-2 text-white/40">
-                  <MessageCircle className="h-4 w-4 text-[#5E9E22]/50" /> {c.label}: {c.name}
+                  <MessageCircle className="h-4 w-4 text-[#5E9E22]/50" /> {c.label} — number to be announced
                 </p>
               )
             )}

@@ -44,8 +44,8 @@ export const ContactMenu = ({ variant = "hero", text }) => (
               rel="noopener noreferrer"
               className="flex flex-col items-start gap-0.5 py-3"
             >
-              <span className="text-sm font-semibold text-[#0B3D66]">{c.label}</span>
-              <span className="text-xs text-[#4A4E69]">{c.phone}</span>
+              <span className="text-sm font-semibold text-[#0B3D66]">{c.name}</span>
+              <span className="text-xs text-[#4A4E69]">{c.label} &bull; {c.phone}</span>
             </a>
           </DropdownMenuItem>
         ) : (
@@ -54,8 +54,7 @@ export const ContactMenu = ({ variant = "hero", text }) => (
               {c.label}
             </span>
             <span className="text-xs text-[#4A4E69]">{c.name}</span>
-          </DropdownMenuItem>
-        )
+          </DropdownMenuItem>        )
       )}
     </DropdownMenuContent>
   </DropdownMenu>
