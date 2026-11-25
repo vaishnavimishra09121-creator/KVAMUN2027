@@ -109,7 +109,6 @@ class RegistrationCreate(BaseModel):
     portfolio_preference_alt: str = Field(min_length=2, max_length=120)
     portfolio_preference_2: Optional[str] = Field(default=None, max_length=120)
     is_kva: bool = False
-    enrollment_number: Optional[str] = Field(default=None, max_length=40)
     discount_code: Optional[str] = Field(default=None, max_length=40)
 
 
@@ -129,7 +128,6 @@ class Registration(BaseModel):
     portfolio_preference_alt: str
     portfolio_preference_2: Optional[str] = None
     is_kva: bool = False
-    enrollment_number: Optional[str] = None
     discount_code: Optional[str] = None
     discount_applied: int = 0
     fee_due: int = BASE_FEE
@@ -168,8 +166,6 @@ async def validate_discount_code(code: str = Query(min_length=2, max_length=40),
 async def create_registration(input: RegistrationCreate):
     if input.committee_preference_2 and not (input.portfolio_preference_2 or "").strip():
         raise HTTPException(status_code=400, detail="Portfolio preference is required for your backup committee")
-    if input.is_kva and not (input.enrollment_number or "").strip():
-        raise HTTPException(status_code=400, detail="Enrollment number is required for KVA students")
     discount = 0
     code = None
     if input.discount_code and input.discount_code.strip():
