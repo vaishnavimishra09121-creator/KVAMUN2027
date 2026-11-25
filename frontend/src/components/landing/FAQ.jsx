@@ -8,7 +8,7 @@ import {
 const faqs = [
   {
     q: "Who can participate?",
-    a: "Students from Class 6th through college are welcome. Whether it is your first MUN or your fifteenth, there is a committee for you.",
+    a: "Students from Class 6th through college are welcome. Whether it is your first MUN or your fifteenth, there is a committee for you — and first-timers get preparatory mock sessions. New to MUN? Visit our MUN guide at model-un-hub-5.emergent.host to learn the rules and procedure.",
   },
   {
     q: "When and where is the conference?",

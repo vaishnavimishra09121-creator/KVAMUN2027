@@ -92,6 +92,18 @@ export const Hero = ({ onRegister }) => {
             </button>
             <ContactMenu text={DEFAULT_WA_TEXT} />
           </div>
+          <p className="mt-6 text-sm text-white/80">
+            First time at a MUN?{" "}
+            <a
+              data-testid="mun-guide-link"
+              href="https://model-un-hub-5.emergent.host/#rop"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#A9E2F5] hover:text-white underline underline-offset-4"
+            >
+              Learn what an MUN is and how it works
+            </a>
+          </p>
           <div className="mt-14 inline-flex items-center gap-6 sm:gap-8 rounded-2xl bg-white/10 backdrop-blur-md px-8 py-5 border border-white/15">
             {cd.live ? (
               <>
