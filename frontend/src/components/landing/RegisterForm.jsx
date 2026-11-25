@@ -121,7 +121,7 @@ export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
           {kva ? "KVA Student Registration" : "Delegate Registration"}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B3D66] tracking-tight">
-          {kva ? "Kaanger Valley Academy students" : "Reserve your seat at the table"}
+          {kva ? "Kaanger Valley Academy students" : "Reserve your path to diplomacy"}
         </h2>
         {kva && (
           <p className="mt-3 text-[#4A4E69] text-sm sm:text-base">
