@@ -67,6 +67,8 @@ class RegistrationCreate(BaseModel):
     phone: str = Field(min_length=8, max_length=20)
     institution: str = Field(min_length=2, max_length=200)
     committee_preference: str = Field(min_length=2, max_length=120)
+    committee_preference_2: Optional[str] = Field(default=None, max_length=120)
+    portfolio_preference: Optional[str] = Field(default=None, max_length=120)
     discount_code: Optional[str] = Field(default=None, max_length=40)
 
 
@@ -79,6 +81,8 @@ class Registration(BaseModel):
     phone: str
     institution: str
     committee_preference: str
+    committee_preference_2: Optional[str] = None
+    portfolio_preference: Optional[str] = None
     discount_code: Optional[str] = None
     discount_applied: int = 0
     fee_due: int = BASE_FEE

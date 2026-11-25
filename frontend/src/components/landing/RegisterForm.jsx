@@ -36,6 +36,8 @@ export const RegisterForm = () => {
     phone: "",
     institution: "",
     committee_preference: "",
+    committee_preference_2: "",
+    portfolio_preference: "",
     discount_code: "",
   });
   const [discount, setDiscount] = useState(null); // {valid, discount_amount, fee_due}
@@ -79,6 +81,8 @@ export const RegisterForm = () => {
     try {
       const { data } = await axios.post(`${API}/registrations`, {
         ...form,
+        committee_preference_2: form.committee_preference_2 || null,
+        portfolio_preference: form.portfolio_preference.trim() || null,
         discount_code: form.discount_code.trim() || null,
       });
       setDone(data);
@@ -185,7 +189,7 @@ export const RegisterForm = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-[#0B3D66]">Committee Preference</Label>
+                <Label className="text-[#0B3D66]">Committee Preference 1</Label>
                 <Select
                   value={form.committee_preference}
                   onValueChange={(v) => setForm((f) => ({ ...f, committee_preference: v }))}
@@ -201,6 +205,41 @@ export const RegisterForm = () => {
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[#0B3D66]">
+                  Committee Preference 2 <span className="text-[#4A4E69] font-normal">(optional)</span>
+                </Label>
+                <Select
+                  value={form.committee_preference_2}
+                  onValueChange={(v) => setForm((f) => ({ ...f, committee_preference_2: v }))}
+                >
+                  <SelectTrigger data-testid="select-committee-2" className={inputCls}>
+                    <SelectValue placeholder="Backup committee choice" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white">
+                    {committees
+                      .filter((c) => c !== form.committee_preference)
+                      .map((c) => (
+                        <SelectItem key={c} value={c} data-testid={`committee-2-option-${c.toLowerCase().replace(/[^a-z]/g, "-")}`}>
+                          {c}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="portfolio_preference" className="text-[#0B3D66]">
+                  Portfolio Preference <span className="text-[#4A4E69] font-normal">(optional)</span>
+                </Label>
+                <Input
+                  id="portfolio_preference"
+                  data-testid="input-portfolio"
+                  placeholder="e.g. India, USA, Photography (for International Press)"
+                  value={form.portfolio_preference}
+                  onChange={set("portfolio_preference")}
+                  className={inputCls}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="discount_code" className="text-[#0B3D66]">

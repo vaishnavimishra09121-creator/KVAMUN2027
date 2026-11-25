@@ -22,6 +22,7 @@ Build a MUN registration landing page. Dates: 24th–25th April 2026. Committees
 - 2026-11-25: Dates changed to 24th–25th April 2027 everywhere (hero, countdown, FAQ, footer); KVA logo added to navbar + footer (public asset); colour scheme aligned to logo (sky blue #1D9BD8 / green #5E9E22 family); hero image replaced with user's KVA MUN photo (public asset); "Transport Available" added as 6th benefit in Why Attend and fee inclusions list.
 - 2026-11-25: Why Attend section image replaced with user's delegate photo (_MG_7507.webp, public asset).
 - 2026-11-25: Committee renamed to "UNGA: SOCHUM" in Committees grid, registration dropdown, and Why Attend copy.
+- 2026-11-25: Registration form gained Committee Preference 2 (optional, excludes preference 1) and Portfolio Preference (optional free text); backend stores both fields.
 
 ## Backlog
 - P0: Payment gateway (Razorpay/Stripe) once user provides keys — collect ₹ fee_due online
