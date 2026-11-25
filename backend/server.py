@@ -29,6 +29,57 @@ KVA_FEE = 799
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "")
 KVA_ACCESS_CODE = os.environ.get("KVA_ACCESS_CODE", "")
 
+UN_COUNTRIES = [
+    "USA", "UK", "France", "China", "Russia", "Japan", "South Korea", "Indonesia",
+    "Malaysia", "Australia", "Brazil", "Argentina", "Norway", "Sweden", "Venezuela",
+    "Saudi Arabia", "U.A.E", "Israel", "Syria", "Iran", "Iceland", "Pakistan",
+    "India", "Myanmar", "Sri Lanka", "Germany", "Spain", "Italy", "Ukraine",
+    "Mexico", "Nigeria", "South Africa", "Kenya", "Egypt", "Yemen",
+]
+
+IPL_ROLES = ["Owner", "Head Coach", "Team Manager", "Data Analyst"]
+IPL_TEAMS = ["RCB", "MI", "CSK", "DC", "KNR", "RR"]
+
+CCC_GROUPS = {
+    "Dictators": ["Adolf Hitler", "Benito Mussolini", "Joseph Stalin", "Mao Zedong",
+                  "Kim Jong Un", "Muammar Gaddafi", "Che Guevara", "Saddam Hussain"],
+    "Democrats": ["Jawaharlal Nehru", "Nelson Mandela", "Aung San Kyi", "Winston Churchill",
+                  "Abraham Lincoln", "Barak Obama", "Zohran Mamdani", "Mujibur Rehman"],
+    "Neutral": ["Indira Gandhi", "Narendra Modi", "Margaret Thatcher", "Veer Savarkar",
+                "Ayatollah Khomeni"],
+}
+
+LOK_SABHA_GROUPS = {
+    "NDA": ["Narendra Modi", "Amit Shah", "Rajnath Singh", "Nirmala Sitharaman", "Annapurna Devi",
+            "Prahlad Joshi", "Kirren Rijiju", "Dharmendra Pradhan", "Hardeep Singh Puri",
+            "Anurag Thakur", "Chirag Paswan", "Tejasvi Surya", "Nitin Gadkari",
+            "Brigmohan Agarwal", "Jyotiraditya Scindia", "Arjun Ram Meghwal", "Shivraj Singh Chauhan"],
+    "Opposition": ["Rahul Gandhi", "Priyanka Gandhi", "K.C Venugopal", "Gaurav Gogoi",
+                   "Shashi Tharoor", "Assauddin Owaisi", "Akhilesh Yadav", "Dimple Yadav",
+                   "Mahua Moitra", "Abhishek Banerjee", "Supriya Sule", "Kanimozhi Karunanidhi",
+                   "Kalyan Banerjee"],
+}
+
+IP_SLOTS = {"Journalism": 15, "Photography": 15, "Videography": 10}
+
+PORTFOLIO_MATRIX = {
+    "UN Trade And Development": [{"group": "Countries", "items": [{"name": c} for c in UN_COUNTRIES]}],
+    "UNGA: SOCHUM": [{"group": "Countries", "items": [{"name": c} for c in UN_COUNTRIES]}],
+    "Lok Sabha": [
+        {"group": g, "items": [{"name": n} for n in names]} for g, names in LOK_SABHA_GROUPS.items()
+    ],
+    "IPL Auction": [
+        {"group": team, "items": [{"name": f"{team} — {role}"} for role in IPL_ROLES]}
+        for team in IPL_TEAMS
+    ],
+    "Continuous Crisis Committee (CCC)": [
+        {"group": g, "items": [{"name": n} for n in names]} for g, names in CCC_GROUPS.items()
+    ],
+    "International Press": [
+        {"group": "Press Corps", "items": [{"name": role, "slots": slots} for role, slots in IP_SLOTS.items()]}
+    ],
+}
+
 INDEXES: dict[str, list[IndexModel]] = {
     "registrations": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
@@ -174,6 +225,41 @@ async def validate_discount_code(code: str = Query(min_length=2, max_length=40),
         "fee_due": fee_due,
         "code": doc["code"],
     }
+
+
+@api_router.get("/portfolio-matrix")
+async def portfolio_matrix():
+    """Live portfolio availability: a portfolio is taken once any registration prefers it."""
+    taken = {}
+    regs = await db.registrations.find({}, {"_id": 0, "committee_preference": 1, "portfolio_preference": 1,
+                                            "portfolio_preference_alt": 1, "committee_preference_2": 1,
+                                            "portfolio_preference_2": 1}).to_list(1000)
+    for r in regs:
+        pairs = [
+            (r.get("committee_preference"), r.get("portfolio_preference")),
+            (r.get("committee_preference"), r.get("portfolio_preference_alt")),
+            (r.get("committee_preference_2"), r.get("portfolio_preference_2")),
+        ]
+        for committee, portfolio in pairs:
+            if committee and portfolio:
+                key = (committee, portfolio.strip())
+                taken[key] = taken.get(key, 0) + 1
+
+    committees = []
+    for name, groups in PORTFOLIO_MATRIX.items():
+        out_groups = []
+        for g in groups:
+            items = []
+            for item in g["items"]:
+                count = taken.get((name, item["name"]), 0)
+                if "slots" in item:
+                    items.append({"name": item["name"], "slots": item["slots"],
+                                  "taken": count, "remaining": max(0, item["slots"] - count)})
+                else:
+                    items.append({"name": item["name"], "taken": count > 0})
+            out_groups.append({"group": g["group"], "items": items})
+        committees.append({"name": name, "groups": out_groups})
+    return {"committees": committees}
 
 
 @api_router.get("/kva/verify")

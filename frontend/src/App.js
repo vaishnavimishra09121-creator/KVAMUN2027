@@ -14,6 +14,7 @@ import { Footer } from "@/components/landing/Footer";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
 import Admin from "@/pages/Admin";
 import KvaRegister from "@/pages/KvaRegister";
+import Matrix from "@/pages/Matrix";
 
 function Landing() {
   const scrollToRegister = useCallback(() => {
@@ -50,6 +51,7 @@ function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/a" element={<AdminShortLink />} />
         <Route path="/kva" element={<KvaRegister />} />
+        <Route path="/matrix" element={<Matrix />} />
       </Routes>
       <Toaster position="top-center" richColors />
     </BrowserRouter>

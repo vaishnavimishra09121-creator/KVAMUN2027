@@ -30,6 +30,23 @@ const inputCls =
 export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
   const BASE_FEE = kva ? 799 : 1199;
   const formRef = useRef(null);
+  const [matrix, setMatrix] = useState(null);
+
+  useEffect(() => {
+    axios.get(`${API}/portfolio-matrix`).then(({ data }) => setMatrix(data)).catch(() => {});
+  }, []);
+
+  // available portfolios for a committee (matrix-driven); null = free text
+  const portfolioOptions = (committee) => {
+    if (!matrix || !committee) return [];
+    const c = matrix.committees.find((x) => x.name === committee);
+    if (!c) return [];
+    return c.groups.flatMap((g) =>
+      g.items
+        .filter((i) => ("slots" in i ? i.remaining > 0 : !i.taken))
+        .map((i) => i.name)
+    );
+  };
   const [form, setForm] = useState({
     full_name: "",
     email: "",
@@ -302,29 +319,67 @@ export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
                 <Label htmlFor="portfolio_preference" className="text-[#0B3D66]">
                   Portfolio Preference 1 <span className="text-[#4A4E69] font-normal">(for Committee 1)</span>
                 </Label>
-                <Input
-                  id="portfolio_preference"
-                  data-testid="input-portfolio"
-                  required
-                  placeholder="e.g. India, USA, Photography (for International Press)"
-                  value={form.portfolio_preference}
-                  onChange={set("portfolio_preference")}
-                  className={inputCls}
-                />
+                {portfolioOptions(form.committee_preference).length > 0 ? (
+                  <Select
+                    value={form.portfolio_preference}
+                    onValueChange={(v) => setForm((f) => ({ ...f, portfolio_preference: v }))}
+                  >
+                    <SelectTrigger data-testid="input-portfolio" className={inputCls}>
+                      <SelectValue placeholder="Pick from the live matrix" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white max-h-72">
+                      {portfolioOptions(form.committee_preference).map((p) => (
+                        <SelectItem key={p} value={p} data-testid={`portfolio-option-${p.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}>
+                          {p}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Input
+                    id="portfolio_preference"
+                    data-testid="input-portfolio"
+                    required
+                    placeholder="e.g. India, USA, Photography (for International Press)"
+                    value={form.portfolio_preference}
+                    onChange={set("portfolio_preference")}
+                    className={inputCls}
+                  />
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="portfolio_preference_alt" className="text-[#0B3D66]">
                   Portfolio Preference 2 <span className="text-[#4A4E69] font-normal">(for Committee 1)</span>
                 </Label>
-                <Input
-                  id="portfolio_preference_alt"
-                  data-testid="input-portfolio-alt"
-                  required
-                  placeholder="Backup portfolio for Committee 1"
-                  value={form.portfolio_preference_alt}
-                  onChange={set("portfolio_preference_alt")}
-                  className={inputCls}
-                />
+                {portfolioOptions(form.committee_preference).length > 0 ? (
+                  <Select
+                    value={form.portfolio_preference_alt}
+                    onValueChange={(v) => setForm((f) => ({ ...f, portfolio_preference_alt: v }))}
+                  >
+                    <SelectTrigger data-testid="input-portfolio-alt" className={inputCls}>
+                      <SelectValue placeholder="Backup portfolio for Committee 1" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white max-h-72">
+                      {portfolioOptions(form.committee_preference)
+                        .filter((p) => p !== form.portfolio_preference)
+                        .map((p) => (
+                          <SelectItem key={p} value={p} data-testid={`portfolio-alt-option-${p.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}>
+                            {p}
+                          </SelectItem>
+                        ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Input
+                    id="portfolio_preference_alt"
+                    data-testid="input-portfolio-alt"
+                    required
+                    placeholder="Backup portfolio for Committee 1"
+                    value={form.portfolio_preference_alt}
+                    onChange={set("portfolio_preference_alt")}
+                    className={inputCls}
+                  />
+                )}
               </div>
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="portfolio_preference_2" className="text-[#0B3D66]">
@@ -333,16 +388,34 @@ export const RegisterForm = ({ kva = false, kvaAccess = "" }) => {
                     (optional{form.committee_preference_2 ? "" : " — pick Committee 2 first"})
                   </span>
                 </Label>
-                <Input
-                  id="portfolio_preference_2"
-                  data-testid="input-portfolio-2"
-                  required={!!form.committee_preference_2}
-                  disabled={!form.committee_preference_2}
-                  placeholder={form.committee_preference_2 ? "e.g. China, Brazil, Videography" : "Select Committee 2 to enable"}
-                  value={form.portfolio_preference_2}
-                  onChange={set("portfolio_preference_2")}
-                  className={`${inputCls} disabled:opacity-50`}
-                />
+                {portfolioOptions(form.committee_preference_2).length > 0 ? (
+                  <Select
+                    value={form.portfolio_preference_2}
+                    onValueChange={(v) => setForm((f) => ({ ...f, portfolio_preference_2: v }))}
+                  >
+                    <SelectTrigger data-testid="input-portfolio-2" className={inputCls}>
+                      <SelectValue placeholder="Pick from the live matrix" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white max-h-72">
+                      {portfolioOptions(form.committee_preference_2).map((p) => (
+                        <SelectItem key={p} value={p} data-testid={`portfolio-2-option-${p.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}>
+                          {p}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Input
+                    id="portfolio_preference_2"
+                    data-testid="input-portfolio-2"
+                    required={!!form.committee_preference_2}
+                    disabled={!form.committee_preference_2}
+                    placeholder={form.committee_preference_2 ? "e.g. China, Brazil, Videography" : "Select Committee 2 to enable"}
+                    value={form.portfolio_preference_2}
+                    onChange={set("portfolio_preference_2")}
+                    className={`${inputCls} disabled:opacity-50`}
+                  />
+                )}
               </div>
               {!kva && (
                 <div className="space-y-2">
